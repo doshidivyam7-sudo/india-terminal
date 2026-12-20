@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>India Terminal</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+  <header id="top">
+    <span id="tw" title="Window the command runs in (Alt+1‥9)">1</span>
+    <span id="tsec"></span>
+    <input id="ci" autocomplete="off" spellcheck="false"
+           placeholder="Search anything: sbi results · infy vs tcs · alert lt above 4000 · pe&lt;20 roe&gt;18 · buyback · or a function (EQS, PORT, HELP)   [Ctrl+K]">
+    <span id="go">&lt;GO&gt;</span>
+    <span id="tb">
+      <button data-t="add" title="Add a window (Alt+N)">+ Window</button>
+      <button data-t="menu" title="Arrange windows, workspaces, text size">Layout &#x25BE;</button>
+      <button data-t="small" title="Smaller text">A&#x2212;</button>
+      <button data-t="big" title="Larger text">A+</button>
+    </span>
+    <div id="ac"></div>
+    <div id="lm"></div>
+  </header>
+  <div id="cues"><div id="cuelist"></div><div id="clock"></div></div>
+  <main id="grid"></main>
+  <div id="dock"></div>
+  <footer id="alert"><span id="alertmsg">Watching NSE filings and your price alerts…</span>
+    <span id="keys">Alt+1‥9 window · Alt+N new · Alt+W close · F11 maximise · drag borders to resize, title bars to move · Esc back · HELP</span></footer>
+
+  <template id="win">
+    <section class="win">
+      <div class="fb" title="Drag to move this window · double-click to maximise">
+        <span class="wn"></span><button class="menu" data-w="back" title="Back (Esc)">&lt; Menu</button><span class="sec"></span><span class="ft"></span><span class="fr"></span>
+        <button class="wb" data-w="csv" title="Export this screen's table to CSV (opens in Excel)">CSV</button>
+        <button class="wb" data-w="min" title="Minimise (Alt+M)">&#x2013;</button>
+        <button class="wb" data-w="max" title="Maximise (F11)">&#x25A1;</button>
+        <button class="wb" data-w="close" title="Close this window (Alt+W)">&#x2715;</button>
+      </div>
+      <div class="sb"></div>
+      <div class="tabs"></div>
+      <div class="body"></div>
+    </section>
+  </template>
+  <script src="app.js"></script>
+  <script src="fn.js"></script>
+</body>
+</html>
