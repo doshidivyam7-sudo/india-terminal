@@ -1,0 +1,57 @@
+# --- Secrets: never commit ---
+.env
+.env.*
+*.env
+*secret*
+*secrets*
+*credential*
+*credentials*
+*token*
+*.key
+*.pem
+*.enc
+*.dpapi
+config.local.*
+groq*key*
+telegram*key*
+
+# --- Logs ---
+*.log
+*.log.*
+logs/
+log/
+
+# --- Autostart shortcuts (Windows only) ---
+autostart_backup/
+*.lnk
+
+# --- Big data and databases (copied to the server separately) ---
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.pdf
+*.parquet
+*.zip
+*.7z
+*.bak
+*backup*.csv
+data/
+cache/
+transcripts/
+pdfs/
+downloads/
+
+# --- Python and editor clutter ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+node_modules/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
