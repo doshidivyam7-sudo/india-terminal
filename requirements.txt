@@ -1,0 +1,8 @@
+fastapi==0.162.4
+feedparser==6.0.14
+httpx==0.28.1
+mcp==2.3.0
+uvicorn==0.54.0
+yfinance==1.8.0
+pypdf
+orjson
