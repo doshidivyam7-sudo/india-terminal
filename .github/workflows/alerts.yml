@@ -1,18 +1,21 @@
 name: Telegram alerts
-# Order wins and MoUs from NSE and BSE, sent to Telegram, plus the evening wrap.
+# India Terminal's Telegram alerts (filings, ownership, market) every 15 minutes, plus the morning brief, evening wrap
+# and weekly digest.
 # Times are UTC: India is UTC+5:30. GitHub can start a scheduled run 5-15 minutes late when it is busy.
 on:
   schedule:
     - cron: "*/15 3-17 * * 1-5"     # weekdays every 15 min, 08:30-23:15 IST
     - cron: "0 4-16/3 * * 0,6"      # weekends every 3 hours, 09:30-21:30 IST
+    - cron: "15 3 * * 1-5"          # morning brief (with results-day preview), 08:45 IST
     - cron: "45 10 * * 1-5"         # evening wrap, 16:15 IST
+    - cron: "30 4 * * 6"            # weekly digest, Saturday 10:00 IST
   workflow_dispatch:
     inputs:
       job:
-        description: "check = look for new order wins now; wrap = send the evening wrap now"
+        description: "check = look for new alerts now; brief / wrap / weekly = send that message now"
         default: check
         type: choice
-        options: [check, wrap]
+        options: [check, brief, wrap, weekly]
 permissions:
   contents: write                     # to save cloud/state.json (what was already sent)
 concurrency:
@@ -21,7 +24,7 @@ concurrency:
 jobs:
   alerts:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,7 +43,9 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then JOB="${{ inputs.job }}";
+          elif [ "${{ github.event.schedule }}" = "15 3 * * 1-5" ]; then JOB=brief;
           elif [ "${{ github.event.schedule }}" = "45 10 * * 1-5" ]; then JOB=wrap;
+          elif [ "${{ github.event.schedule }}" = "30 4 * * 6" ]; then JOB=weekly;
           else JOB=check; fi
           echo "Job: $JOB"
           python cloud/alerts.py "$JOB"

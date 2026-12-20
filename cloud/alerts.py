@@ -2,7 +2,9 @@
 
     python cloud/alerts.py check     # new filings: order wins, MoUs, your names' filings, red flags, fund raising,
                                      # capex / acquisitions, management changes
-    python cloud/alerts.py wrap      # the evening wrap
+    python cloud/alerts.py brief     # weekdays 08:45 IST: results-day preview and the morning brief
+    python cloud/alerts.py wrap      # weekdays 16:15 IST: the evening wrap
+    python cloud/alerts.py weekly    # Saturdays 10:00 IST: the weekly digest
 
 Every alert is built by the terminal's own code (backend/notify.py, redflags, funding, growth, mgmt, orderparse), so
 it reads the same as on the laptop. Keys come from GitHub secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, PRIVATE_KEY.
@@ -21,7 +23,7 @@ import feedparser
 import core
 import market
 import owners
-from core import IST, now_ist, today
+from core import IST, now_ist
 
 NSE_API = "https://www.nseindia.com/api/corporate-announcements"
 BSE_FEED = "https://www.bseindia.com/data/xml/announcements.xml"
@@ -191,8 +193,6 @@ def check() -> int:
                 flag = {"symbol": sym, "company": company, "published": pub, "code": code, "label": label,
                         "severity": sev, "detail": redflags._detail(summary), "link": link}
                 notify.on_flag(flag)
-                if sev == "HIGH":
-                    core.note_today(st, "FLAG", symbol=sym, company=company, label=label, link=link, mine=mine)
             # 4. fund raising
             if fund:
                 y = yahoo(sym) if fund.get("shares") else {}
@@ -213,7 +213,6 @@ def check() -> int:
                     ev = {"kind": kind, "symbol": sym, "company": company, "filed": pub[:10], "value_cr": val, "ttm_rev_cr": rev,
                           "ratio": ratio, "link": link, "note": note, "snippet": snip, "summary": orderparse.headline(summary)}
                     notify.on_order(ev)
-                    core.note_today(st, kind, symbol=sym, company=company, value_cr=val, ratio=ratio, link=link, mine=mine)
                 elif gro:
                     gkey = f"{sym or company}|{pub[:10]}|{gro[0]}"
                     if gkey not in st["flags"]:
@@ -232,52 +231,14 @@ def check() -> int:
     return 1 if errors == 2 else 0                            # fail the run only when both feeds failed
 
 
-# ---- the evening wrap ---------------------------------------------------------------------------------------------
-def wrap() -> int:
-    from backend import orderparse
-    st = core.load_state()
-    day = now_ist()
-    if st.get("wrap_sent") == today():
-        print("The wrap was already sent today.")
-        return 0
-    h, inr = orderparse.h, orderparse.inr
-    out = [f"<b>EVENING WRAP | {day.strftime('%a %d %b %Y')}</b>"]
-    with core.client() as c:
-        idx = []
-        for name, sym in (("Nifty 50", "^NSEI"), ("Sensex", "^BSESN"), ("Nifty Bank", "^NSEBANK")):
-            try:
-                m = c.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=1d&interval=1d").json()["chart"]["result"][0]["meta"]
-                last, prev = m["regularMarketPrice"], m.get("chartPreviousClose") or m.get("previousClose")
-                idx.append(f"{name:11}{inr(last, 2):>12}{(last / prev - 1) * 100:>+8.2f}%")
-            except Exception:
-                pass
-        if idx:
-            out.append("<b>Market</b>\n<pre>" + h("\n".join(idx)) + "</pre>")
-        events = [e for e in st.get("today", []) if e.get("day") == today()]
-        for kind, title in (("ORDER", "Order wins"), ("MOU", "MoUs")):
-            rows = sorted((e for e in events if e.get("kind") == kind), key=lambda e: (e.get("ratio") or -1, e.get("value_cr") or -1), reverse=True)
-            if rows:
-                lines = []
-                for e in rows[:12]:
-                    size = f"Rs {inr(e['value_cr'], 1 if e['value_cr'] < 100 else 0)} cr" if e.get("value_cr") else "value not stated"
-                    if e.get("ratio") is not None:
-                        size += f", {e['ratio']:.1f}% of revenue"
-                    lines.append(f'• <a href="{h(e["link"])}">{h(e.get("symbol") or e.get("company"))}</a>: {h(size)}')
-                out.append(f"<b>{title} ({len(rows)})</b>\n" + "\n".join(lines))
-        flags = [e for e in events if e.get("kind") == "FLAG"]
-        if flags:
-            out.append(f"<b>Serious red flags ({len(flags)})</b>\n" + "\n".join(
-                f'• <a href="{h(e["link"])}">{h(e.get("symbol") or e.get("company"))}</a>: {h(e.get("label"))}' for e in flags[:10]))
-        if not events:
-            out.append("Nothing notable was alerted today.")
-        out.append(f"<i>Sent from GitHub. Last check {h(st.get('last_check', 'not yet'))}.</i>")
-        ok = core.telegram(c, "\n\n".join(out))
-    if ok:
-        st["wrap_sent"] = today()
-        core.save_state(st)
-    return 0 if ok else 1
+# ---- the scheduled messages (cloud/digests.py) ----------------------------------------------------------------------
+def digest(job: str):
+    def run() -> int:
+        import digests
+        return digests.run(job)
+    return run
 
 
 if __name__ == "__main__":
     job = sys.argv[1] if len(sys.argv) > 1 else "check"
-    sys.exit({"check": check, "wrap": wrap}[job]())
+    sys.exit({"check": check, "brief": digest("brief"), "wrap": digest("wrap"), "weekly": digest("weekly")}[job]())

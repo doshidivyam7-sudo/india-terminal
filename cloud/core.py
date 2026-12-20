@@ -27,6 +27,8 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 HEADERS = {"User-Agent": UA, "Accept": "application/json, text/plain, */*", "Accept-Language": "en-IN,en;q=0.9",
            "Referer": "https://www.nseindia.com/"}
 KEEP_DAYS = 10
+LOG_DAYS = 8                # the weekly digest looks back 7 days
+EVENTS = []
 OUTBOX: list[tuple[str, bool]] = []
 
 
@@ -54,13 +56,16 @@ def save_state(st: dict) -> None:
     cutoff = time.time() - KEEP_DAYS * 86400
     for k in ("seen", "flags", "marks"):
         st[k] = {key: v for key, v in st.get(k, {}).items() if v >= cutoff}
-    st["today"] = [e for e in st.get("today", []) if e.get("day") == today()]
+    st.pop("today", None)
+    st["log"] = [e for e in st.get("log", []) + EVENTS if e["t"] >= time.time() - LOG_DAYS * 86400]
+    EVENTS.clear()
     STATE.write_text(json.dumps(st, indent=1, sort_keys=True, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
 
 
-def note_today(st: dict, kind: str, **fields) -> None:
-    """Remember an event for the evening wrap."""
-    st.setdefault("today", []).append({"day": today(), "kind": kind, **fields})
+def log(kind: str, **fields) -> None:
+    """Remember an event for the wrap, the morning brief and the weekly digest (kept LOG_DAYS days in state.json)."""
+    EVENTS.append({"t": time.time(), "day": today(), "at": now_ist().strftime("%Y-%m-%d %H:%M"), "k": kind,
+                   **{k: v for k, v in fields.items() if v not in (None, "")}})
 
 
 # ---- your private data --------------------------------------------------------------------------------------------
@@ -112,6 +117,70 @@ def wire(private: dict) -> None:
         for part in notify.split(text):
             OUTBOX.append((part, html))
     notify.send = send
+    _log_events(watch)
+
+
+def _log_events(watch: set) -> None:
+    """Wrap the alert functions so each event is also logged for the digests (the laptop reads its database instead)."""
+    from backend import mgmt, notify
+
+    def wrap(name, record):
+        orig = getattr(notify, name)
+        if getattr(orig, "_logged", False):
+            return
+
+        def fn(*a, **kw):
+            try:
+                record(*a, **kw)
+            except Exception:
+                pass
+            return orig(*a, **kw)
+        fn._logged = True
+        setattr(notify, name, fn)
+
+    def filing(symbol, company, summary, published, link="", source="NSE"):
+        if symbol in watch:
+            log("filing", sym=symbol, text=summary[:300], pub=published, link=link)
+            m = mgmt.classify(summary)
+            if m:
+                log("mgmt", sym=symbol, role=m["role_label"], action=m["action"], person=m["person"])
+
+    def flag(f):
+        if f.get("severity") == "HIGH" or f.get("symbol") in watch:
+            log("flag", sym=f.get("symbol"), co=f.get("company"), label=f.get("label"), sev=f.get("severity"), link=f.get("link"))
+
+    def order(ev):
+        log(ev["kind"].lower(), sym=ev.get("symbol"), co=ev.get("company"), value_cr=ev.get("value_cr"), ratio=ev.get("ratio"), link=ev.get("link"))
+
+    def growth(ev):
+        log("growth", sym=ev.get("symbol"), co=ev.get("company"), kind=ev.get("kind"), what=ev.get("what"), value_cr=ev.get("value_cr"),
+            ratio=ev.get("ratio"), link=ev.get("link"))
+
+    def insider(ev):
+        side, cat = (ev.get("side") or "").lower(), (ev.get("category") or "").lower()
+        buy = "buy" in side or "purchase" in side or "acqui" in side
+        if ev.get("symbol") in watch or (buy and ("promoter" in cat or "director" in cat)):
+            log("insider", sym=ev.get("symbol"), person=ev.get("person"), cat=ev.get("category"), side=ev.get("side"), value=ev.get("value"), buy=buy)
+
+    def holding(kind, d):
+        if kind == "pledge" or d.get("symbol") in watch:
+            log(kind, sym=d.get("symbol"), client=d.get("client"), side=d.get("side"), qty=d.get("qty"), price=d.get("price"),
+                now=d.get("now"), before=d.get("before"), qe=d.get("qe"), promoter=d.get("promoter"), promoter_chg=d.get("promoter_chg"))
+
+    def funding(ev):
+        log("funding", sym=ev.get("symbol"), co=ev.get("company"), kind=ev.get("kind"), stage=ev.get("stage"), amount_cr=ev.get("amount_cr"),
+            dilution=ev.get("dilution_pct"))
+
+    wrap("on_filing", filing)
+    wrap("on_flag", flag)
+    wrap("on_order", order)
+    wrap("on_growth", growth)
+    wrap("on_insider", insider)
+    wrap("on_holding", holding)
+    wrap("on_funding", funding)
+    wrap("on_offer_doc", lambda company, doc_type: log("offer", co=company, doc=doc_type))
+    wrap("on_price_alert", lambda symbol, op, level, price: log("price", sym=symbol, op=op, level=level, price=price))
+    wrap("on_fda", lambda ev: log("fda", sym=ev.get("symbol"), firm=ev.get("firm"), cls=ev.get("classification")))
 
 
 def load_universe() -> None:
