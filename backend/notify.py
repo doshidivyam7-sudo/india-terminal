@@ -330,26 +330,11 @@ def on_breaker(b: dict, before: str) -> None:
 
 def on_order(ev: dict) -> None:
     """Order wins and MoUs, as they are filed (setting "orders": all | watchlist | off)."""
+    from . import orderparse
     mode = settings().get("orders", "all")
     if mode == "off" or (mode == "watchlist" and ev.get("symbol") not in _watch()):
         return
-    who = ev.get("symbol") or ev.get("company") or ""
-    kind = "MOU" if ev.get("kind") == "MOU" else "ORDER WIN"
-    lines = [f"<b>{kind} | {h(who)}</b>" + (" (your name)" if ev.get("symbol") in _watch() else ""), h(ev.get("company") or "")]
-    if ev.get("value_cr"):
-        size = f"Value Rs {inr(ev['value_cr'], 1 if ev['value_cr'] < 100 else 0)} cr"
-        if ev.get("ratio") is not None:
-            size += f" = {ev['ratio']:.1f}% of annual revenue (Rs {inr(ev['ttm_rev_cr'])} cr, last four quarters)"
-        lines.append(size + (f" ({h(ev['note'])})" if ev.get("note") else ""))
-    else:
-        lines.append("Value not stated in the filing")
-    if ev.get("summary"):
-        lines.append(h(ev["summary"][:220]))
-    if ev.get("snippet"):
-        lines.append(f"<i>{h(ev['snippet'][:220])}</i>")
-    if ev.get("link"):
-        lines.append(f'<a href="{h(ev["link"])}">Open the filing</a>')
-    send("\n".join(lines), html=True)
+    send(orderparse.message(ev, mine=ev.get("symbol") in _watch()), html=True)
 
 
 def on_growth(ev: dict) -> None:
