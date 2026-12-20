@@ -18,12 +18,15 @@ on:
         description: "check = look for new alerts now; brief / wrap / weekly = send that message now"
         default: check
         type: choice
-        options: [check, brief, wrap, weekly]
+        options: [check, brief, wrap, weekly, phone, webhook]
+      update:
+        description: "phone: the message (sent by the Cloudflare Worker); webhook: the Worker's address, or off"
+        default: ""
 permissions:
   contents: write                     # to save cloud/state.json (what was already sent)
   actions: write                      # so "terminal" / "stop terminal" from your phone can start and stop the live terminal
-concurrency:
-  group: telegram-alerts              # never two runs at once, so nothing is sent twice
+concurrency:                          # never two checks at once, so nothing is sent twice; phone replies never wait
+  group: ${{ inputs.job == 'phone' && format('phone-{0}', github.run_id) || 'telegram-alerts' }}
   cancel-in-progress: false
 jobs:
   alerts:
@@ -52,6 +55,7 @@ jobs:
           PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
+          PHONE_UPDATE: ${{ inputs.update }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then JOB="${{ inputs.job }}";
           elif [ "${{ github.event.schedule }}" = "15 3 * * 1-5" ]; then JOB=brief;

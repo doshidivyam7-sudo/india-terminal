@@ -401,13 +401,15 @@ def answer(c, text: str, st: dict, private: dict) -> str:
 
 
 def run(c, st: dict, private: dict) -> bool:
-    """Answer what you sent since the last run. Returns True when your private data changed (watchlist or alerts)."""
-    from backend import notify
+    """Answer what you sent since the last run (polling). Returns True when your private data changed. When the bot
+    points at the Cloudflare Worker (webhook), Telegram refuses polling and each message arrives through job "phone"."""
     token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if not (token and chat):
         return False
     r = c.get(f"https://api.telegram.org/bot{token}/getUpdates",
               params={"offset": st.get("tg_offset", 0), "timeout": 0, "allowed_updates": '["message"]'})
+    if r.status_code == 409:
+        return False                                  # webhook mode: messages come through the Cloudflare Worker
     if r.status_code != 200:
         print(f"Telegram getUpdates answered {r.status_code}")
         return False
@@ -417,6 +419,12 @@ def run(c, st: dict, private: dict) -> bool:
         m = u.get("message") or {}
         if str((m.get("chat") or {}).get("id")) == str(chat) and m.get("text") and time.time() - m.get("date", 0) < 6 * 3600:
             msgs.append(m["text"][:300])
+    return reply_all(c, msgs, st, private)
+
+
+def reply_all(c, msgs: list[str], st: dict, private: dict) -> bool:
+    """Answer each message, send the replies at once. Returns True when your private data changed."""
+    from backend import notify
     for text in msgs[:10]:
         try:
             reply = answer(c, text, st, private)
@@ -427,3 +435,15 @@ def run(c, st: dict, private: dict) -> bool:
         print(f"Phone: answered {min(len(msgs), 10)} message(s)")
         core.flush(c)
     return bool(private.pop("_changed", False))
+
+
+def webhook(c, url: str) -> int:
+    """Point the bot at the Cloudflare Worker (messages then start a GitHub run at once), or "off" to go back to polling."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN")
+    base = f"https://api.telegram.org/bot{token}"
+    if url.strip().lower() in ("", "off"):
+        r = c.post(f"{base}/deleteWebhook")
+    else:
+        r = c.post(f"{base}/setWebhook", json={"url": url.strip(), "allowed_updates": ["message"], "drop_pending_updates": False})
+    print("Telegram:", r.json().get("description") or r.status_code)
+    return 0 if r.json().get("ok") else 1

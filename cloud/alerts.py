@@ -246,6 +246,49 @@ def digest(job: str):
     return run
 
 
+def phone_job() -> int:
+    """One message from your phone, passed on by the Cloudflare Worker (PHONE_UPDATE), answered straight away."""
+    import json
+    import os
+    upd = json.loads(os.environ.get("PHONE_UPDATE") or "{}")
+    if not upd.get("text"):
+        return 0
+    st, private = core.load_state(), core.load_private()
+    core.wire(private)
+    core.load_universe()
+    with core.client() as c:
+        if phone.reply_all(c, [upd["text"][:300]], st, private):
+            core.save_private(private)
+    return 0
+
+
+def webhook_job() -> int:
+    import os
+    with core.client() as c:
+        return phone.webhook(c, os.environ.get("PHONE_UPDATE") or "")
+
+
+def due() -> list[str]:
+    """The scheduled messages whose time has come and that have not gone out today, so any run sends them, whatever
+    started it (GitHub's own schedule is often late or missing; the Cloudflare clock may start the run instead)."""
+    now, st = now_ist(), core.load_state()
+    mins = now.hour * 60 + now.minute
+    jobs = []
+    if now.weekday() < 5 and 8 * 60 + 40 <= mins < 12 * 60:
+        jobs.append("brief")
+    if now.weekday() < 5 and 16 * 60 + 15 <= mins < 21 * 60:
+        jobs.append("wrap")
+    if now.weekday() == 5 and 10 * 60 <= mins < 20 * 60:
+        jobs.append("weekly")
+    return [j for j in jobs if st.get(f"{j}_sent") != now.strftime("%Y-%m-%d")]
+
+
 if __name__ == "__main__":
     job = sys.argv[1] if len(sys.argv) > 1 else "check"
-    sys.exit({"check": check, "brief": digest("brief"), "wrap": digest("wrap"), "weekly": digest("weekly")}[job]())
+    code = {"check": check, "brief": digest("brief"), "wrap": digest("wrap"), "weekly": digest("weekly"),
+            "phone": phone_job, "webhook": webhook_job}[job]()
+    if job == "check":
+        for j in due():
+            print(f"Due now: {j}")
+            digest(j)()
+    sys.exit(code)
