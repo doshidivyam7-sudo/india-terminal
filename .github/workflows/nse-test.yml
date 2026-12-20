@@ -1,0 +1,25 @@
+name: NSE reachability test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [cloud/nse_test.py, .github/workflows/nse-test.yml]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install httpx
+      - run: python cloud/nse_test.py
+      - name: Save the report to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cloud/nse_test_result.txt
+          git commit -m "NSE reachability test result" || exit 0
+          git push
