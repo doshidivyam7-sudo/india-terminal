@@ -1,9 +1,9 @@
-Run at 2026-12-20 10:41 UTC on GitHub Actions: 4 CPU cores, 16 GB RAM, x86_64
+Run at 2026-12-20 11:00 UTC on GitHub Actions: 4 CPU cores, 16 GB RAM, x86_64
 Model: qwen3:4b-instruct, num_ctx 8192 (the terminal's settings)
-Model download + setup: 41 s
+Model download + setup: 84 s
 
 Test PDF: Belrise Industries Limited (7657 characters of text read)
-Warm-up (loads the model into memory): 2 s total | reading 11 tokens at 39 tok/s | writing 3 tokens at 27.6 tok/s | model load 2 s
-Results PDF to figures (like RSUM): 67 s total | reading 2027 tokens at 66 tok/s | writing 418 tokens at 11.6 tok/s
+Warm-up (loads the model into memory): 4 s total | reading 11 tokens at 22 tok/s | writing 3 tokens at 19.5 tok/s | model load 3 s
+Results PDF to figures (like RSUM): 118 s total | reading 2027 tokens at 34 tok/s | writing 418 tokens at 7.2 tok/s
   answer: The provided filing is a **compliance notice** from the National Stock Exchange (NSE) regarding a **fine** levied for non-compliance with Regulation 33 of the SEBI Listing Regulations, specifically for **delay in submitting the standalone limited review report** for the quarter ended September 30, 2
-Short question on 5,000 characters (like ASK / CHAT): 26 s total | reading 1267 tokens at 71 tok/s | writing 107 tokens at 13.6 tok/s
+Short question on 5,000 characters (like ASK / CHAT): 47 s total | reading 1267 tokens at 37 tok/s | writing 107 tokens at 8.7 tok/s
