@@ -146,6 +146,8 @@ def run(hours: float) -> int:
             pass
         time.sleep(1)
     proc, url = tunnel()
+    appmod.LOCAL_HOSTS.add(url.split("//", 1)[1])          # the terminal answers only its own address: add this session's link
+    appmod.LOCAL_ORIGINS.add(url)
     ends = core.now_ist() + __import__("datetime").timedelta(hours=hours)
     print(f"Terminal live until {ends:%H:%M} IST")                     # the link and password go to Telegram only
     with httpx.Client(timeout=30) as c:
