@@ -13,6 +13,8 @@
 *.dpapi
 config.local.*
 groq*key*
+# code, not a secret: handles encryption of the keys stored in data/
+!backend/secret.py
 telegram*key*
 
 # --- Logs ---
