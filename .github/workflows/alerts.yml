@@ -1,12 +1,14 @@
 name: Telegram alerts
 # India Terminal's Telegram alerts (filings, ownership, market) every 15 minutes, plus the morning brief, evening wrap
 # and weekly digest.
-# Times are UTC: India is UTC+5:30. GitHub can start a scheduled run 5-15 minutes late when it is busy.
+# Times are UTC: India is UTC+5:30. GitHub can start a scheduled run 5-15 minutes late when it is busy; minutes off
+# the hour (2, 7, 11) are used because runs on the hour are the ones GitHub delays most.
 on:
   schedule:
-    - cron: "*/15 3-17 * * 1-5"     # weekdays every 15 min, 08:30-23:15 IST
-    - cron: "*/30 0-2,18-23 * * 1-5"  # weekday nights every 30 min (phone replies, overnight filings)
-    - cron: "*/30 * * * 0,6"        # weekends every 30 min
+    - cron: "2-59/5 3-10 * * 1-5"   # market hours every 5 min (GitHub's fastest), 08:32-16:27 IST
+    - cron: "7-59/15 11-17 * * 1-5" # weekday evenings every 15 min, to 23:22 IST
+    - cron: "11-59/30 0-2,18-23 * * 1-5"  # weekday nights every 30 min (phone replies, overnight filings)
+    - cron: "11-59/30 * * * 0,6"    # weekends every 30 min
     - cron: "15 3 * * 1-5"          # morning brief (with results-day preview), 08:45 IST
     - cron: "45 10 * * 1-5"         # evening wrap, 16:15 IST
     - cron: "30 4 * * 6"            # weekly digest, Saturday 10:00 IST
@@ -35,7 +37,13 @@ jobs:
           cache-dependency-path: |
             requirements.txt
             cloud/requirements.txt
-      - run: pip install -r requirements.txt -r cloud/requirements.txt
+      - id: pkgs                      # the installed packages themselves, so a run skips the 15-second install
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.pythonLocation }}
+          key: py-${{ env.pythonLocation }}-${{ hashFiles('requirements.txt', 'cloud/requirements.txt') }}
+      - if: steps.pkgs.outputs.cache-hit != 'true'
+        run: pip install -r requirements.txt -r cloud/requirements.txt
       - name: Run
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

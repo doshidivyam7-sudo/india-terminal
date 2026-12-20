@@ -16,7 +16,7 @@ NSE_API = "https://www.nseindia.com/api/corporate-announcements"
 GROQ = "https://api.groq.com/openai/v1"
 GROQ_PREFER = ["openai/gpt-oss-120b", "llama-3.3-70b-versatile", "moonshotai/kimi-k2-instruct", "openai/gpt-oss-20b", "llama-3.1-8b-instant"]
 
-HELP = """<b>Ask the terminal</b> (answered from GitHub at the next run: every 15 minutes from 08:30 to 23:15 IST on weekdays, every 30 minutes otherwise)
+HELP = """<b>Ask the terminal</b> (answered from GitHub at the next run: every 5 minutes in market hours, 15 on weekday evenings, 30 at night and weekends)
 Send plain words. Examples:
 - sbi results
 - kwality pharma (price, last quarters, latest filings)
