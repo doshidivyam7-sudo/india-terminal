@@ -26,7 +26,7 @@ FIRMS = [("sun pharma", "SUNPHARMA"), ("aurobindo", "AUROPHARMA"), ("eugia", "AU
          ("alembic", "APLLTD"), ("torrent pharma", "TORNTPHARM"), ("granules", "GRANULES"), ("alkem", "ALKEM"), ("ascend lab", "ALKEM"),
          ("ipca", "IPCALAB"), ("natco", "NATCOPHARM"), ("biocon", "BIOCON"), ("strides", "STAR"), ("unichem", "UNICHEMLAB"),
          ("marksans", "MARKSANS"), ("jubilant", "JUBLPHARMA"), ("wockhardt", "WOCKPHARMA"), ("caplin", "CAPLIPOINT"), ("gland pharma", "GLAND"),
-         ("piramal pharma", "PPLPHARMA"), ("divi", "DIVISLAB"), ("laurus", "LAURUSLABS"), ("ajanta", "AJANTPHARM"), ("shilpa medicare", "SHILPAMED"),
+         ("piramal pharma", "PPLPHARMA"), ("divi's", "DIVISLAB"), ("divis lab", "DIVISLAB"), ("laurus", "LAURUSLABS"), ("ajanta", "AJANTPHARM"), ("shilpa medicare", "SHILPAMED"),
          ("indoco", "INDOCO"), ("emcure", "EMCURE"), ("mankind", "MANKIND"), ("lupin", "LUPIN"), ("solara", "SOLARA"), ("neuland", "NEULANDLAB"),
          ("amneal", None), ("macleods", None), ("intas", None), ("hetero", None), ("msn lab", None)]
 status = {"fda_last": None, "fda_error": None, "adr_last": None}

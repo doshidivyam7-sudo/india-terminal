@@ -19,6 +19,7 @@ from email.utils import parsedate_to_datetime
 import feedparser
 
 import core
+import market
 import owners
 from core import IST, now_ist, today
 
@@ -174,6 +175,8 @@ def check() -> int:
             st["seen"][it["key"]] = time.time()
             done += 1
             mine = sym in watch
+            if mine:                                          # the likely reason, for a volume alert later today
+                st.setdefault("latest", {})[sym] = [pub, orderparse.headline(summary)]
 
             # 1. any filing by your names (setting "filings"), as the laptop sends it
             notify.on_filing(sym, company, summary, pub, link, it["source"])
@@ -220,6 +223,8 @@ def check() -> int:
                         notify.on_growth(ev)
         waiting = sum(1 for it in new if it["key"] not in st["seen"])
         owners.run(c, st, watch)                              # insider trades, pledges, deals, shareholding, gurus
+        if market.run(c, st, private, watch):                 # prices, breakers, volume, FDA, SEBI
+            core.save_private(private)
         sent = core.flush(c)
     st["last_check"] = now_ist().strftime("%Y-%m-%d %H:%M IST")
     core.save_state(st)
