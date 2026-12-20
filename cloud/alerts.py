@@ -1,73 +1,39 @@
-"""India Terminal alerts on GitHub Actions: order wins and MoUs from NSE and BSE sent to Telegram, plus an evening wrap.
+"""India Terminal's Telegram alerts on GitHub Actions.
 
-    python cloud/alerts.py check     # look for new order wins / MoUs and send them
-    python cloud/alerts.py wrap      # send the evening wrap of today's order wins / MoUs
+    python cloud/alerts.py check     # new filings: order wins, MoUs, your names' filings, red flags, fund raising,
+                                     # capex / acquisitions, management changes
+    python cloud/alerts.py wrap      # the evening wrap
 
-Keys come from environment variables (GitHub Actions secrets), never from the repo:
-    TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
-Without them it runs as a dry run and prints what it would send.
+Every alert is built by the terminal's own code (backend/notify.py, redflags, funding, growth, mgmt, orderparse), so
+it reads the same as on the laptop. Keys come from GitHub secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, PRIVATE_KEY.
+Without them it is a dry run that prints what it would send.
 
-What has been sent is kept in cloud/state.json, which the workflow commits back, so nothing is sent twice. The first
-run only records what is already there and sends nothing, so an empty state never floods the chat with old filings."""
+What was already sent is kept in cloud/state.json. The first run only records what is there and sends nothing."""
 import io
-import json
-import os
 import re
 import sys
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import timedelta
 from email.utils import parsedate_to_datetime
-from pathlib import Path
 
 import feedparser
-import httpx
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from backend import orderparse  # noqa: E402  (pure module: no database, no network)
+import core
+from core import IST, now_ist, today
 
-IST = timezone(timedelta(hours=5, minutes=30))
-STATE = Path(__file__).resolve().parent / "state.json"
-UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
-HEADERS = {"User-Agent": UA, "Accept": "application/json, text/plain, */*", "Accept-Language": "en-IN,en;q=0.9",
-           "Referer": "https://www.nseindia.com/"}
 NSE_API = "https://www.nseindia.com/api/corporate-announcements"
 BSE_FEED = "https://www.bseindia.com/data/xml/announcements.xml"
 FRESH_HOURS = 24            # never alert on filings older than this
-KEEP_DAYS = 10              # how long a sent link is remembered
-MAX_PER_RUN = 15            # PDFs read per run at most; the rest wait for the next run
+PDF_BUDGET = 25             # PDFs read per run at most; the rest wait for the next run
+FUND_WORDS = re.compile(r"preferential|warrant|qualified institution|\bqip\b|rights issue|allotment of|fccb|fund rais", re.I)
 
 
-def now_ist() -> datetime:
-    return datetime.now(IST)
-
-
-def load_state() -> dict:
-    try:
-        return json.loads(STATE.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
-
-
-def save_state(st: dict) -> None:
-    cutoff = time.time() - KEEP_DAYS * 86400
-    st["seen"] = {k: v for k, v in st.get("seen", {}).items() if v >= cutoff}
-    today = now_ist().strftime("%Y-%m-%d")
-    st["today"] = [e for e in st.get("today", []) if e.get("day") == today]
-    STATE.write_text(json.dumps(st, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
-
-
-def norm_name(name: str) -> str:
-    n = re.sub(r"[^a-z0-9 ]", " ", (name or "").lower())
-    n = re.sub(r"\b(ltd|limited|the|india|co|company|corporation|corp|pvt|private)\b", " ", n)
-    return " ".join(n.split())
-
-
-# ---- reading the feeds --------------------------------------------------------------------------------------------
-def nse_items(c: httpx.Client) -> list[dict]:
+# ---- the feeds ----------------------------------------------------------------------------------------------------
+def nse_items(c) -> list[dict]:
     """Today's and yesterday's whole lists, main board and SME: a run every 15 minutes must not rely on the newest 20."""
-    rows, today = [], now_ist()
+    rows, now = [], now_ist()
     for idx in ("equities", "sme"):
-        for d in (today, today - timedelta(days=1)):
+        for d in (now, now - timedelta(days=1)):
             day = d.strftime("%d-%m-%Y")
             r = c.get(NSE_API, params={"index": idx, "from_date": day, "to_date": day})
             r.raise_for_status()
@@ -76,33 +42,35 @@ def nse_items(c: httpx.Client) -> list[dict]:
             time.sleep(1)
     out = []
     for x in rows:
-        published = (x.get("sort_date") or "").strip()
         text = " ".join((x.get("attchmntText") or "").split())
-        summary = f"{(x.get('desc') or 'Announcement').strip()} | {text}"
         out.append({"source": "NSE", "symbol": (x.get("symbol") or "").strip() or None,
-                    "company": (x.get("sm_name") or x.get("symbol") or "").strip(), "summary": summary,
-                    "link": x.get("attchmntFile") or "", "published": published})
+                    "company": (x.get("sm_name") or x.get("symbol") or "").strip(),
+                    "summary": f"{(x.get('desc') or 'Announcement').strip()} | {text}",
+                    "link": x.get("attchmntFile") or "", "published": (x.get("sort_date") or "").strip()})
     return out
 
 
-def bse_items(c: httpx.Client) -> list[dict]:
+def bse_items(c) -> list[dict]:
+    from backend import universe
     r = c.get(BSE_FEED, headers={"Referer": "https://www.bseindia.com/"})
     r.raise_for_status()
     out = []
     for e in feedparser.parse(r.content).entries:
         title = (e.get("title") or "").strip()
         m = re.match(r"^(.*?)\s*\((\d{6})\)\s*$", title)
+        company = (m.group(1) if m else title).strip()
         try:
             pub = parsedate_to_datetime(e.get("published")).astimezone(IST).strftime("%Y-%m-%d %H:%M:%S")
         except (TypeError, ValueError):
             pub = now_ist().strftime("%Y-%m-%d %H:%M:%S")
-        out.append({"source": "BSE", "symbol": None, "company": (m.group(1) if m else title).strip(),
+        out.append({"source": "BSE", "symbol": universe.symbol_for_name(company), "company": company,
                     "summary": f"BSE {m.group(2) if m else ''} | " + re.sub(r"\s+", " ", e.get("summary") or "").strip(),
                     "link": e.get("link") or "", "published": pub})
     return out
 
 
-def pdf_text(c: httpx.Client, link: str) -> str:
+# ---- helpers ------------------------------------------------------------------------------------------------------
+def pdf_text(c, link: str) -> str:
     if not link.lower().endswith(".pdf"):
         return ""
     try:
@@ -110,13 +78,13 @@ def pdf_text(c: httpx.Client, link: str) -> str:
         if r.status_code != 200 or r.content[:4] != b"%PDF":
             return ""
         from pypdf import PdfReader
-        reader = PdfReader(io.BytesIO(r.content))
-        return "\n".join((p.extract_text() or "") for p in reader.pages[:8])[:20000]
+        return "\n".join((p.extract_text() or "") for p in PdfReader(io.BytesIO(r.content)).pages[:8])[:20000]
     except Exception:
         return ""
 
 
-def usdinr(c: httpx.Client) -> float:
+def usdinr(c) -> float:
+    from backend import orderparse
     try:
         r = c.get("https://query1.finance.yahoo.com/v8/finance/chart/INR=X?range=1d&interval=1d", timeout=15)
         return float(r.json()["chart"]["result"][0]["meta"]["regularMarketPrice"])
@@ -124,114 +92,150 @@ def usdinr(c: httpx.Client) -> float:
         return orderparse.USDINR
 
 
-def ttm_revenue_cr(symbol: str | None) -> float | None:
-    """Revenue over the last four quarters, in crore, from Yahoo. None when Yahoo has no clean four quarters."""
+_yahoo: dict = {}
+
+
+def yahoo(symbol: str | None) -> dict:
+    """Revenue over the last four quarters (crore) and shares outstanding, from Yahoo. Cached per run."""
     if not symbol:
-        return None
+        return {}
+    if symbol in _yahoo:
+        return _yahoo[symbol]
+    out = {}
     try:
         import yfinance as yf
-        q = yf.Ticker(symbol + ".NS").quarterly_income_stmt
-        if q is None or q.empty or "Total Revenue" not in q.index:
-            return None
-        vals = list(q.loc["Total Revenue"].dropna().values[:4])
-        return round(sum(vals) / 1e7, 1) if len(vals) == 4 else None
+        t = yf.Ticker(symbol + ".NS")
+        q = t.quarterly_income_stmt
+        if q is not None and not q.empty and "Total Revenue" in q.index:
+            vals = list(q.loc["Total Revenue"].dropna().values[:4])
+            if len(vals) == 4:
+                out["ttm_rev_cr"] = round(sum(vals) / 1e7, 1)
+        try:
+            out["shares"] = float(t.fast_info["shares"])
+        except Exception:
+            pass
     except Exception:
-        return None
+        pass
+    _yahoo[symbol] = out
+    return out
 
 
-# ---- Telegram -----------------------------------------------------------------------------------------------------
-def telegram(c: httpx.Client, text: str) -> bool:
-    token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
-    if not (token and chat):
-        print("[dry run, no Telegram keys]\n" + text + "\n")
-        return True
-    base = f"https://api.telegram.org/bot{token}/sendMessage"
-    payload = {"chat_id": chat, "text": text[:4000], "parse_mode": "HTML", "disable_web_page_preview": True}
-    for _ in range(3):
-        r = c.post(base, json=payload, timeout=30)
-        if r.status_code == 400 and "parse_mode" in payload:        # bad markup: send it as plain text
-            payload.pop("parse_mode")
-            continue
-        if r.status_code == 429:
-            time.sleep(float(r.json().get("parameters", {}).get("retry_after", 5)) + 1)
-            continue
-        if r.status_code != 200:
-            print(f"Telegram answered {r.status_code}")         # the body may echo the request, so it is not printed
-        return r.status_code == 200
-    return False
-
-
-# ---- the two jobs -------------------------------------------------------------------------------------------------
+# ---- the check ----------------------------------------------------------------------------------------------------
 def check() -> int:
-    st = load_state()
+    from backend import funding, growth, mgmt, notify, orderparse, redflags
+    st = core.load_state()
     first_run = "seen" not in st
-    st.setdefault("seen", {})
-    st.setdefault("today", [])
+    for k in ("seen", "flags"):
+        st.setdefault(k, {})
+    private = core.load_private()
+    core.wire(private)
+    core.load_universe()
+    watch = notify._watch()
+    print(f"Watching {len(watch)} of your names.")
     fresh_after = (now_ist() - timedelta(hours=FRESH_HOURS)).strftime("%Y-%m-%d %H:%M:%S")
-    sent = errors = 0
-    with httpx.Client(headers=HEADERS, timeout=30, follow_redirects=True) as c:
+    errors = 0
+    with core.client() as c:
         items = []
         for name, fn in (("NSE", nse_items), ("BSE", bse_items)):
             try:
                 got = fn(c)
                 items += got
-                print(f"{name}: {len(got)} filings in the feed")
+                print(f"{name}: {len(got)} filings")
             except Exception as exc:
                 errors += 1
                 print(f"{name} feed failed: {type(exc).__name__}: {str(exc)[:120]}")
-        todo = []
+        new = []
         for it in items:
-            kind = orderparse.kind_of(it["summary"])
-            key = it["link"] or f"{it['source']}|{it['company']}|{it['published']}"
-            if not kind or key in st["seen"]:
-                continue
-            it["kind"], it["key"] = kind, key
-            todo.append(it)
-        nse_names = {norm_name(it["company"]) for it in todo if it["source"] == "NSE"}
-        nse_names |= {norm_name(e.get("company", "")) for e in st["today"] if e.get("source") == "NSE"}
+            it["key"] = it["link"] or f"{it['source']}|{it['company']}|{it['published']}"
+            if it["key"] not in st["seen"]:
+                new.append(it)
         if first_run:
-            for it in todo:
+            for it in new:
                 st["seen"][it["key"]] = time.time()
-            print(f"First run: recorded {len(todo)} existing order wins / MoUs without sending them.")
-            save_state(st)
+            st["last_check"] = now_ist().strftime("%Y-%m-%d %H:%M IST")
+            core.save_state(st)
+            print(f"First run: recorded {len(new)} filings without sending anything.")
             return 0
-        live = []
-        for it in sorted(todo, key=lambda it: it["published"]):
-            if it["published"] < fresh_after or (it["source"] == "BSE" and norm_name(it["company"]) in nse_names):
-                st["seen"][it["key"]] = time.time()             # old backlog, or NSE already carried it: record, never alert
-            else:
-                live.append(it)
-        todo = live
-        rate = usdinr(c) if todo else orderparse.USDINR
-        for it in todo[:MAX_PER_RUN]:
+        # the same filing often arrives from NSE and BSE: BSE copies of a company NSE already carried are skipped
+        nse_syms = {it["symbol"] for it in items if it["source"] == "NSE" and it["symbol"]}
+        rate, budget, done = None, PDF_BUDGET, 0
+        for it in sorted(new, key=lambda it: it["published"]):
+            if it["published"] < fresh_after or (it["source"] == "BSE" and it["symbol"] in nse_syms):
+                st["seen"][it["key"]] = time.time()          # old backlog, or a duplicate: record, never alert
+                continue
+            summary, sym, company, link, pub = it["summary"], it["symbol"], it["company"], it["link"], it["published"]
+            kind = orderparse.kind_of(summary)
+            gro = growth.classify(summary)
+            fund = funding.parse(summary) if FUND_WORDS.search(summary) else None
+            needs_pdf = bool(kind or gro)
+            if needs_pdf and budget <= 0:
+                continue                                      # wait for the next run; not marked as seen
             st["seen"][it["key"]] = time.time()
-            text = pdf_text(c, it["link"])
-            val, note, snip = orderparse.order_value(it["summary"] + " " + text, rate)
-            rev = ttm_revenue_cr(it["symbol"]) if val else None
-            ev = {"kind": it["kind"], "symbol": it["symbol"], "company": it["company"], "filed": it["published"][:10],
-                  "value_cr": val, "ttm_rev_cr": rev, "ratio": round(val / rev * 100, 1) if val and rev else None,
-                  "link": it["link"], "note": note, "snippet": snip, "summary": orderparse.headline(it["summary"])}
-            if telegram(c, orderparse.message(ev)):
-                sent += 1
-                st["today"].append({"day": now_ist().strftime("%Y-%m-%d"), "source": it["source"],
-                                    **{k: ev[k] for k in ("kind", "symbol", "company", "value_cr", "ratio", "link")}})
-            time.sleep(1)
-        waiting = max(0, len(todo) - MAX_PER_RUN)
+            done += 1
+            mine = sym in watch
+
+            # 1. any filing by your names (setting "filings"), as the laptop sends it
+            notify.on_filing(sym, company, summary, pub, link, it["source"])
+            # 2. management: a new CEO / CFO / COO at your names
+            mgmt.on_filing(sym, company, summary, pub, link, it["source"])
+            # 3. red flags: one per company, kind and day
+            for code, label, sev in redflags.classify(summary):
+                fkey = f"{sym or company}|{code}|{pub[:10]}"
+                if fkey in st["flags"]:
+                    continue
+                st["flags"][fkey] = time.time()
+                flag = {"symbol": sym, "company": company, "published": pub, "code": code, "label": label,
+                        "severity": sev, "detail": redflags._detail(summary), "link": link}
+                notify.on_flag(flag)
+                if sev == "HIGH":
+                    core.note_today(st, "FLAG", symbol=sym, company=company, label=label, link=link, mine=mine)
+            # 4. fund raising
+            if fund:
+                y = yahoo(sym) if fund.get("shares") else {}
+                out = y.get("shares")
+                dil = round(fund["shares"] / (out + fund["shares"]) * 100, 2) if fund.get("shares") and out else None
+                if dil is not None and dil > 60:
+                    dil = None
+                notify.on_funding({"symbol": sym, "company": company, "filed": pub[:10], **fund, "dilution_pct": dil, "link": link})
+            # 5. order wins / MoUs and capex / acquisitions: the value is read from the PDF
+            if needs_pdf:
+                budget -= 1
+                rate = rate or usdinr(c)
+                text = pdf_text(c, link)
+                val, note, snip = orderparse.order_value(summary + " " + text, rate)
+                rev = yahoo(sym).get("ttm_rev_cr") if val else None
+                ratio = round(val / rev * 100, 1) if val and rev else None
+                if kind:
+                    ev = {"kind": kind, "symbol": sym, "company": company, "filed": pub[:10], "value_cr": val, "ttm_rev_cr": rev,
+                          "ratio": ratio, "link": link, "note": note, "snippet": snip, "summary": orderparse.headline(summary)}
+                    notify.on_order(ev)
+                    core.note_today(st, kind, symbol=sym, company=company, value_cr=val, ratio=ratio, link=link, mine=mine)
+                elif gro:
+                    gkey = f"{sym or company}|{pub[:10]}|{gro[0]}"
+                    if gkey not in st["flags"]:
+                        st["flags"][gkey] = time.time()
+                        ev = {"kind": gro[0], "what": gro[1], "symbol": sym, "company": company, "filed": pub[:10], "value_cr": val,
+                              "ttm_rev_cr": rev, "ratio": ratio, "link": link, "snippet": snip, "summary": growth._head(summary)[:250]}
+                        notify.on_growth(ev)
+        waiting = sum(1 for it in new if it["key"] not in st["seen"])
+        sent = core.flush(c)
     st["last_check"] = now_ist().strftime("%Y-%m-%d %H:%M IST")
-    save_state(st)
-    print(f"Sent {sent} alert(s)." + (f" {waiting} more wait for the next run." if waiting else ""))
-    return 1 if errors == 2 else 0                              # fail the run only when both feeds failed
+    core.save_state(st)
+    print(f"Read {done} new filings, sent {sent} message(s)." + (f" {waiting} wait for the next run." if waiting else ""))
+    return 1 if errors == 2 else 0                            # fail the run only when both feeds failed
 
 
+# ---- the evening wrap ---------------------------------------------------------------------------------------------
 def wrap() -> int:
-    st = load_state()
+    from backend import orderparse
+    st = core.load_state()
     day = now_ist()
-    if st.get("wrap_sent") == day.strftime("%Y-%m-%d"):
+    if st.get("wrap_sent") == today():
         print("The wrap was already sent today.")
         return 0
     h, inr = orderparse.h, orderparse.inr
     out = [f"<b>EVENING WRAP | {day.strftime('%a %d %b %Y')}</b>"]
-    with httpx.Client(headers=HEADERS, timeout=30, follow_redirects=True) as c:
+    with core.client() as c:
         idx = []
         for name, sym in (("Nifty 50", "^NSEI"), ("Sensex", "^BSESN"), ("Nifty Bank", "^NSEBANK")):
             try:
@@ -242,9 +246,9 @@ def wrap() -> int:
                 pass
         if idx:
             out.append("<b>Market</b>\n<pre>" + h("\n".join(idx)) + "</pre>")
-        today = [e for e in st.get("today", []) if e.get("day") == day.strftime("%Y-%m-%d")]
+        events = [e for e in st.get("today", []) if e.get("day") == today()]
         for kind, title in (("ORDER", "Order wins"), ("MOU", "MoUs")):
-            rows = sorted((e for e in today if e.get("kind") == kind), key=lambda e: (e.get("ratio") or -1, e.get("value_cr") or -1), reverse=True)
+            rows = sorted((e for e in events if e.get("kind") == kind), key=lambda e: (e.get("ratio") or -1, e.get("value_cr") or -1), reverse=True)
             if rows:
                 lines = []
                 for e in rows[:12]:
@@ -253,13 +257,17 @@ def wrap() -> int:
                         size += f", {e['ratio']:.1f}% of revenue"
                     lines.append(f'• <a href="{h(e["link"])}">{h(e.get("symbol") or e.get("company"))}</a>: {h(size)}')
                 out.append(f"<b>{title} ({len(rows)})</b>\n" + "\n".join(lines))
-        if not today:
-            out.append("No order wins or MoUs were alerted today.")
+        flags = [e for e in events if e.get("kind") == "FLAG"]
+        if flags:
+            out.append(f"<b>Serious red flags ({len(flags)})</b>\n" + "\n".join(
+                f'• <a href="{h(e["link"])}">{h(e.get("symbol") or e.get("company"))}</a>: {h(e.get("label"))}' for e in flags[:10]))
+        if not events:
+            out.append("Nothing notable was alerted today.")
         out.append(f"<i>Sent from GitHub. Last check {h(st.get('last_check', 'not yet'))}.</i>")
-        ok = telegram(c, "\n\n".join(out))
+        ok = core.telegram(c, "\n\n".join(out))
     if ok:
-        st["wrap_sent"] = day.strftime("%Y-%m-%d")
-        save_state(st)
+        st["wrap_sent"] = today()
+        core.save_state(st)
     return 0 if ok else 1
 
 

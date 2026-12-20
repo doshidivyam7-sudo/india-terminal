@@ -28,12 +28,16 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: cloud/requirements.txt
-      - run: pip install -r cloud/requirements.txt
+          cache-dependency-path: |
+            requirements.txt
+            cloud/requirements.txt
+      - run: pip install -r requirements.txt -r cloud/requirements.txt
       - name: Run
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then JOB="${{ inputs.job }}";
           elif [ "${{ github.event.schedule }}" = "45 10 * * 1-5" ]; then JOB=wrap;
@@ -45,7 +49,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cloud/state.json 2>/dev/null || exit 0
+          git add cloud/state.json cloud/private.enc 2>/dev/null || exit 0
           git diff --cached --quiet && exit 0
           git commit -q -m "Alerts state [skip ci]"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; sleep 5; done

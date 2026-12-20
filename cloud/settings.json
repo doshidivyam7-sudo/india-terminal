@@ -1,0 +1,15 @@
+{
+ "_note": "Your Telegram alert choices, copied from the laptop terminal (data/telegram.json). No keys here: those are GitHub secrets.",
+ "filings": "watchlist",
+ "results": "off",
+ "price_alerts": true,
+ "flags": "smart",
+ "orders": "all",
+ "growth": "smart",
+ "weekly": true,
+ "gurus": true,
+ "resday": true,
+ "drhp": true,
+ "social": false,
+ "brief": true
+}

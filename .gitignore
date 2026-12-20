@@ -15,6 +15,8 @@ config.local.*
 groq*key*
 # code, not a secret: handles encryption of the keys stored in data/
 !backend/secret.py
+# encrypted copy of your watchlist/holdings for the GitHub job; the key is a GitHub secret, never in the repo
+!cloud/private.enc
 telegram*key*
 
 # --- Logs ---
