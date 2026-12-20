@@ -23,6 +23,7 @@ import feedparser
 import core
 import market
 import owners
+import phone
 from core import IST, now_ist
 
 NSE_API = "https://www.nseindia.com/api/corporate-announcements"
@@ -134,11 +135,17 @@ def check() -> int:
     private = core.load_private()
     core.wire(private)
     core.load_universe()
-    watch = notify._watch()
-    print(f"Watching {len(watch)} of your names.")
     fresh_after = (now_ist() - timedelta(hours=FRESH_HOURS)).strftime("%Y-%m-%d %H:%M:%S")
     errors = 0
     with core.client() as c:
+        try:
+            if phone.run(c, st, private):                     # your messages to the bot, answered first
+                core.save_private(private)
+                core.wire(private)
+        except Exception as exc:
+            print(f"Phone commands failed: {type(exc).__name__}: {str(exc)[:120]}")
+        watch = notify._watch()
+        print(f"Watching {len(watch)} of your names.")
         items = []
         for name, fn in (("NSE", nse_items), ("BSE", bse_items)):
             try:

@@ -5,7 +5,8 @@ name: Telegram alerts
 on:
   schedule:
     - cron: "*/15 3-17 * * 1-5"     # weekdays every 15 min, 08:30-23:15 IST
-    - cron: "0 4-16/3 * * 0,6"      # weekends every 3 hours, 09:30-21:30 IST
+    - cron: "*/30 0-2,18-23 * * 1-5"  # weekday nights every 30 min (phone replies, overnight filings)
+    - cron: "*/30 * * * 0,6"        # weekends every 30 min
     - cron: "15 3 * * 1-5"          # morning brief (with results-day preview), 08:45 IST
     - cron: "45 10 * * 1-5"         # evening wrap, 16:15 IST
     - cron: "30 4 * * 6"            # weekly digest, Saturday 10:00 IST
