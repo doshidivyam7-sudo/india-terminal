@@ -102,7 +102,8 @@ def settings() -> dict:
 # ---- the terminal's modules, wired for GitHub ---------------------------------------------------------------------
 def wire(private: dict) -> None:
     """Point the terminal's notify module at GitHub's settings, your watchlist and the outbox."""
-    from backend import notify
+    from backend import guru, notify
+    guru.FILE = CLOUD / "gurus.json"                  # the laptop's super-investor list (public names only)
     watch = watch_set(private)
     notify.settings = settings
     notify._watch = lambda: watch

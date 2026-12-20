@@ -19,6 +19,7 @@ from email.utils import parsedate_to_datetime
 import feedparser
 
 import core
+import owners
 from core import IST, now_ist, today
 
 NSE_API = "https://www.nseindia.com/api/corporate-announcements"
@@ -218,6 +219,7 @@ def check() -> int:
                               "ttm_rev_cr": rev, "ratio": ratio, "link": link, "snippet": snip, "summary": growth._head(summary)[:250]}
                         notify.on_growth(ev)
         waiting = sum(1 for it in new if it["key"] not in st["seen"])
+        owners.run(c, st, watch)                              # insider trades, pledges, deals, shareholding, gurus
         sent = core.flush(c)
     st["last_check"] = now_ist().strftime("%Y-%m-%d %H:%M IST")
     core.save_state(st)

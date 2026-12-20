@@ -1,7 +1,7 @@
 """One-off speed test: Qwen3 4B (the terminal's local model) on a GitHub Actions server, no GPU.
 Times two jobs like the terminal's: reading a results PDF into figures, and a short question.
 Writes cloud/ollama_test_result.txt. Uses no keys."""
-import io, json, os, platform, time, datetime, httpx
+import io, os, platform, time, datetime, httpx
 from pypdf import PdfReader
 
 MODEL, OLLAMA = "qwen3:4b-instruct", "http://127.0.0.1:11434"
