@@ -8,7 +8,8 @@ The terminal is the laptop's own (backend.app), unchanged. Around it:
   - your private data (cloud/private.enc) is loaded into its database at the start and saved back at the end;
   - every page asks for a password, made fresh for each session and sent only to your Telegram;
   - Telegram sending and the phone bot stay off inside the session (the GitHub alerts job keeps doing those);
-  - AI answers go to Groq (GROQ_API_KEY), as the terminal's "fast mode", since there is no Ollama here;
+  - AI answers go to Groq (GROQ_API_KEY) first, as the terminal's "fast mode"; Ollama with qwen3:4b-instruct
+    (started by the workflow, ready a minute or two in) answers when Groq fails and for local-model features;
   - the link is a Cloudflare quick tunnel (free, no account), which ends with the session.
 Market data the terminal gathered is kept between sessions (without your private data), so it opens faster each time."""
 import base64
@@ -78,7 +79,7 @@ def setup_groq() -> None:
     from backend import fastai
     key = os.environ.get("GROQ_API_KEY")
     if not key:
-        print("No GROQ_API_KEY: AI questions will say the local model is not running.")
+        print("No GROQ_API_KEY: AI questions go to the local Ollama model once it is ready.")
         return
     try:
         model = fastai._pick("groq", asyncio.run(fastai._models("groq", key)))

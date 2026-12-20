@@ -34,6 +34,23 @@ jobs:
           path: data/terminal.db
           key: terminal-db-${{ github.run_id }}
           restore-keys: terminal-db-
+      - name: Local AI model from earlier sessions
+        id: ollama-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.ollama/models
+          key: ollama-models-qwen3-4b-instruct
+      - name: Start Ollama (local AI) in the background
+        # Groq stays first for speed; Ollama answers when Groq fails or is rate-limited, and for the
+        # features that use the local model. It installs and loads while the terminal starts (about 1-2 min).
+        run: |
+          nohup bash -c '
+            curl -fsSL https://ollama.com/install.sh | sh
+            sudo systemctl stop ollama 2>/dev/null; sudo systemctl disable ollama 2>/dev/null
+            OLLAMA_MODELS="$HOME/.ollama/models" nohup ollama serve > /tmp/ollama-serve.log 2>&1 &
+            for i in $(seq 30); do curl -fs http://127.0.0.1:11434/api/tags >/dev/null && break; sleep 2; done
+            ollama pull qwen3:4b-instruct && echo "OLLAMA READY"
+          ' > /tmp/ollama-setup.log 2>&1 &
       - name: Cloudflare link tool
         run: |
           curl -fsSL -o cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
@@ -45,6 +62,16 @@ jobs:
           PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: python cloud/live.py run "${{ inputs.hours || '3' }}"
+      - name: Local AI log
+        if: always()
+        run: tail -n 5 /tmp/ollama-setup.log || true
+      - name: Keep the local AI model for next time
+        if: always() && steps.ollama-cache.outputs.cache-hit != 'true'
+        continue-on-error: true            # nothing to keep if the download had not finished
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.ollama/models
+          key: ollama-models-qwen3-4b-instruct
       - name: Take your private data out of the database
         if: always()
         run: python cloud/live.py wipe
