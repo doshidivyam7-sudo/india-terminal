@@ -34,6 +34,7 @@ Send plain words. Examples:
 - prep inox india (questions for the next concall)
 - changes infy (what changed between the last two concalls)
 - or paste any filing PDF link for a summary
+- terminal (opens your full terminal for 3 hours: a link and password come here), terminal 5h, stop terminal
 Not on GitHub: charts, gurus, ideas, news search (they need the laptop terminal)."""
 
 
@@ -241,6 +242,29 @@ def copilot(c, text: str) -> str:
     return f"{head}\n{_ai_html(_groq(c, prompt, system))}{_ai_note()}"
 
 
+# ---- the full terminal (.github/workflows/terminal.yml) ---------------------------------------------------------------------
+def _gh(c, method: str, path: str, **kw):
+    repo, tok = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
+    if not (repo and tok):
+        raise RuntimeError("no GitHub token in this run")
+    return c.request(method, f"https://api.github.com/repos/{repo}/{path}", timeout=30,
+                     headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"}, **kw)
+
+
+def start_terminal(c, hours: str) -> str:
+    r = _gh(c, "POST", "actions/workflows/terminal.yml/dispatches", json={"ref": "main", "inputs": {"hours": hours}})
+    if r.status_code != 204:
+        return f"Could not start the terminal (GitHub answered {r.status_code})."
+    return f"Starting your India Terminal for {hours} hours. The link and password arrive here in about two minutes."
+
+
+def stop_terminal(c) -> str:
+    runs = _gh(c, "GET", "actions/workflows/terminal.yml/runs", params={"status": "in_progress"}).json().get("workflow_runs", [])
+    for run in runs:
+        _gh(c, "POST", f"actions/runs/{run['id']}/cancel")
+    return "Stopping the terminal. Your changes are saved as it closes." if runs else "The terminal is not running."
+
+
 # ---- the answer ----------------------------------------------------------------------------------------------------------------
 def answer(c, text: str, st: dict, private: dict) -> str:
     import digests
@@ -256,6 +280,10 @@ def answer(c, text: str, st: dict, private: dict) -> str:
         return (f"<b>Status</b> (GitHub)\nLast check: {h(st.get('last_check', 'not yet'))}\nYour names: {len(watch)}; "
                 f"price alerts watching: {sum(1 for a in private.get('alerts', []) if not a.get('hit_ts'))}\n"
                 f"Logged today: {len(day)} event(s)\nAI: {'Groq on' if os.environ.get('GROQ_API_KEY') else 'off (no GROQ_API_KEY)'}")
+    if low in ("terminal", "open terminal", "start terminal", "terminal on") or re.fullmatch(r"terminal \d(\.\d)?h?", low):
+        return start_terminal(c, (re.findall(r"\d(?:\.\d)?", low) or ["3"])[0])
+    if low in ("stop terminal", "terminal off", "close terminal"):
+        return stop_terminal(c)
     if low.startswith(("ask ", "prep ", "changes ")):
         return copilot(c, t)
     link = re.search(r"https?://\S+", t)

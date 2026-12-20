@@ -1,0 +1,73 @@
+name: India Terminal (live)
+# Your full terminal for a few hours, opened through a private link sent to your Telegram with a fresh password.
+# Start it: send "terminal" to your bot, or Actions > India Terminal (live) > Run workflow. End it: "stop terminal".
+on:
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "How long to keep it open (up to 5.5 hours)"
+        default: "3"
+permissions:
+  contents: write                     # to save your changes (watchlist, holdings, alerts) back to cloud/private.enc
+concurrency:
+  group: terminal-live                # starting a new session ends the old one
+  cancel-in-progress: true
+jobs:
+  terminal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: pkgs
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.pythonLocation }}
+          key: py-${{ env.pythonLocation }}-${{ hashFiles('requirements.txt', 'cloud/requirements.txt') }}
+      - if: steps.pkgs.outputs.cache-hit != 'true'
+        run: pip install -r requirements.txt -r cloud/requirements.txt
+      - name: Market data from earlier sessions (no private data in it)
+        uses: actions/cache/restore@v4
+        with:
+          path: data/terminal.db
+          key: terminal-db-${{ github.run_id }}
+          restore-keys: terminal-db-
+      - name: Cloudflare link tool
+        run: |
+          curl -fsSL -o cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
+          chmod +x cloudflared
+      - name: Run the terminal
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python cloud/live.py run "${{ inputs.hours || '3' }}"
+      - name: Take your private data out of the database
+        if: always()
+        run: python cloud/live.py wipe
+      - name: Keep the market data for next time
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/terminal.db
+          key: terminal-db-${{ github.run_id }}
+      - name: Save your changes
+        if: always()
+        env:
+          PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            git pull -q --rebase origin main || true
+            python cloud/live.py merge
+            git add cloud/private.enc
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Terminal session changes [skip ci]"
+            git push -q && exit 0
+            git reset -q --hard origin/main; sleep 5
+          done
+          exit 1
