@@ -1,0 +1,14 @@
+Run at 2026-12-20 10:25 UTC from a GitHub Actions server
+
+PASS  200      31354 B  NSE announcements (order wins, MoUs)
+PASS  200    2907089 B  NSE financial results list
+PASS  200      16486 B  NSE insider trades (RELIANCE)
+PASS  200      81251 B  NSE shareholding (RELIANCE)
+PASS  200       8977 B  NSE circulars RSS
+PASS  200      10607 B  BSE announcements XML
+PASS  200       7170 B  Yahoo price RELIANCE.NS
+PASS  401         96 B  Groq API (no key: 401 = reachable)
+PASS  404         55 B  Telegram API (no token: 404 = reachable)
+PASS  200      49939 B  Economic Times RSS
+PASS  200     224272 B  NSE filing PDF download
+PASS  repeat NSE calls x10: [200, 200, 200, 200, 200, 200, 200, 200, 200, 200]
