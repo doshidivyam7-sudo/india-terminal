@@ -1,5 +1,5 @@
 {
- "brief_sent": "2026-12-23",
+ "brief_sent": "2026-12-24",
  "deals": {
   "BLOCK|18-Dec-2026|LENSKART|ADITYA BIRLA SUN LIFE MUTUAL FUND|BUY|210023|710": 1797830503.8298275,
   "BLOCK|18-Dec-2026|LENSKART|ADITYA BIRLA SUN LIFE MUTUAL FUND|BUY|489977|710": 1797830503.8298295,
@@ -7321,7 +7321,7 @@
   "98801|1019871|Vivek Bhatia|2000": 1797932937.5225527,
   "98802|1019871|Vivek Bhatia|2000": 1797932937.5225625
  },
- "last_check": "2026-12-24 04:21 IST",
+ "last_check": "2026-12-24 08:42 IST",
  "latest": {
   "BBL": [
    "2026-12-23 12:52:57",
@@ -8189,17 +8189,27 @@
    "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/e80214c0-1000-45e9-a84c-80e526933a9a.pdf",
    "t": 1798048367.7924387,
    "value_cr": 8.52
+  },
+  {
+   "at": "2026-12-24 08:40",
+   "co": "Vivid Electromech Limited",
+   "day": "2026-12-24",
+   "k": "order",
+   "link": "https://nsearchives.nseindia.in/corporate/VIVID_24122026082732_Intimation_of_Order_24-12-2026.pdf",
+   "sym": "VIVIDEL",
+   "t": 1798081845.5400307,
+   "value_cr": 33.98
   }
  ],
  "marks": {
   "fda": 1798066299.2906144,
-  "pit_watch": 1798066199.9281113,
-  "pledge": 1798066272.4203506,
-  "sebi_rhp": 1798066299.3911476,
-  "shp_index": 1798066297.860699,
+  "pit_watch": 1798081845.5430124,
+  "pledge": 1798081921.0883174,
+  "sebi_rhp": 1798081925.070976,
+  "shp_index": 1798081921.9687824,
   "shp_watch": 1798066273.672015
  },
- "pit_pos": 50,
+ "pit_pos": 75,
  "pit_read": [
   "360ONE",
   "AADHARHFC",
@@ -14943,6 +14953,7 @@
   "https://nsearchives.nseindia.in/corporate/BMWVENTURES2024_21122026165315_letter.pdf": 1797882191.2718377,
   "https://nsearchives.nseindia.in/corporate/BONLON_19122026113045_SUBMISSION_OF_NEWSPAPER_ADVERTISEMENT.pdf": 1797765109.84917,
   "https://nsearchives.nseindia.in/corporate/BOROSIL_22122026152624_SEClarification.pdf": 1797959811.5047293,
+  "https://nsearchives.nseindia.in/corporate/BOSCHLTD2024_24122026083757_Letter2SEintimationofallotment.pdf": 1798081845.5403674,
   "https://nsearchives.nseindia.in/corporate/BPCL26_21122026143520_stexintimationtradingwindow211226sd.pdf": 1797847237.0725422,
   "https://nsearchives.nseindia.in/corporate/BPCL26_23122026100727_SEintimationpressrelease23122026sd.pdf": 1798018188.1143312,
   "https://nsearchives.nseindia.in/corporate/BPL_23122026115804_Trading_window_.pdf": 1798018191.549636,
@@ -16418,6 +16429,7 @@
   "https://nsearchives.nseindia.in/corporate/VITAL_22122026122820_NewsPaperAdd.pdf": 1797922783.182902,
   "https://nsearchives.nseindia.in/corporate/VIVID_23122026170909_Intimation_of_Ambernath_Facility.pdf": 1798044537.8695993,
   "https://nsearchives.nseindia.in/corporate/VIVID_23122026172015_Intimation.pdf": 1798044537.8729382,
+  "https://nsearchives.nseindia.in/corporate/VIVID_24122026082732_Intimation_of_Order_24-12-2026.pdf": 1798081842.3336356,
   "https://nsearchives.nseindia.in/corporate/VLINFRA_12122026171626_Clarification.pdf": 1798044537.2079175,
   "https://nsearchives.nseindia.in/corporate/VMART_21122026144653_Trading_Window_Closure_Dec26.pdf": 1797847237.2753267,
   "https://nsearchives.nseindia.in/corporate/VMART_23122026154503_OrderIntimation.pdf": 1798044537.1972864,
@@ -18920,6 +18932,7 @@
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/f7b7da7a-2163-4f43-b605-ade7ffd362e0.pdf": 1798018196.9720986,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/f7c808ae-1e6d-4679-8c49-4f3288870bac.pdf": 1798018197.2193284,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/f7e23586-1fe7-4fa1-9693-75c02a569b4e.pdf": 1797932870.986604,
+  "https://www.bseindia.com/xml-data/corpfiling/AttachLive/f7ec973b-2fba-4e94-b1a3-533cc5d581b5.pdf": 1798081845.540433,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/f7f5064e-818f-4a67-9f9e-91b28d26e8f3.pdf": 1797847237.833138,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/f801e037-403f-4b0b-b136-07b6cf9ad4c8.pdf": 1797959837.6703572,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/f82b7c40-89bd-4e2d-b367-61f3303080a8.pdf": 1798066199.9260647,
