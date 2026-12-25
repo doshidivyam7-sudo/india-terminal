@@ -7574,7 +7574,7 @@
   "98801|1019871|Vivek Bhatia|2000": 1797932937.5225527,
   "98802|1019871|Vivek Bhatia|2000": 1797932937.5225625
  },
- "last_check": "2026-12-25 04:16 IST",
+ "last_check": "2026-12-25 08:31 IST",
  "latest": {
   "BBL": [
    "2026-12-23 12:52:57",
@@ -7599,14 +7599,6 @@
   "LT": [
    "2026-12-23 15:50:28",
    "the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015"
-  ],
-  "PARAGMILK": [
-   "2026-12-22 13:18:12",
-   "the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015"
-  ],
-  "SOLARINDS": [
-   "2026-12-22 22:46:50",
-   "Intimation regarding payment of interest and principal on partial redemption of 292 Non-Convertible Debentures (NCDs)."
   ],
   "TCS": [
    "2026-12-23 16:49:52",
@@ -8780,13 +8772,13 @@
  ],
  "marks": {
   "fda": 1798152399.8061755,
-  "pit_watch": 1798150503.4495506,
-  "pledge": 1798150576.9057329,
-  "sebi_rhp": 1798150580.5443826,
-  "shp_index": 1798152397.8972113,
-  "shp_watch": 1798131266.1980598
+  "pit_watch": 1798167602.637093,
+  "pledge": 1798167674.0052154,
+  "sebi_rhp": 1798167697.804083,
+  "shp_index": 1798167695.9650462,
+  "shp_watch": 1798167674.853073
  },
- "pit_pos": 200,
+ "pit_pos": 225,
  "pit_read": [
   "360ONE",
   "AADHARHFC",
@@ -19368,6 +19360,7 @@
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6500aebe-add3-4d6b-ab58-ef96e15ad376.pdf": 1798044559.0435042,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6502a13d-07c8-4c73-b5cc-dd51aa863012.pdf": 1797959837.6740773,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/65109525-3FEC-43BB-89B9-F803D0CF38B5-130956.pdf": 1798105635.274842,
+  "https://www.bseindia.com/xml-data/corpfiling/AttachLive/652772d3-609e-492e-9d26-8d8b64f5a88b.pdf": 1798167602.6346958,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/652e526f-b863-4548-bee4-0263c7bb7681.pdf": 1798044559.1037352,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6543236e-15e4-438b-a477-2fe2547d414b.pdf": 1798131190.4776251,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/65482ac5-8e45-4474-8657-e2a9766a3063.pdf": 1797830429.0305336,
