@@ -960,6 +960,7 @@
   "AFFLE|2026-12-20|ACQ": 1797783555.8545632,
   "AGI|2026-12-23|ACQ": 1798044537.865743,
   "AJAXENGG|2026-12-21|ACQ": 1797882197.5493047,
+  "AKG|ID_EXIT|2026-12-25": 1798220438.5030928,
   "ANANTRAJ|2026-12-23|ACQ": 1798044558.1390111,
   "ANANTRAJ|2026-12-25|ACQ": 1798217648.4933887,
   "AONESTEELS|2026-12-24|ACQ": 1798131187.1769161,
@@ -7778,7 +7779,7 @@
   "98801|1019871|Vivek Bhatia|2000": 1797932937.5225527,
   "98802|1019871|Vivek Bhatia|2000": 1797932937.5225625
  },
- "last_check": "2026-12-25 22:26 IST",
+ "last_check": "2026-12-25 23:11 IST",
  "latest": {
   "BBL": [
    "2026-12-23 12:52:57",
@@ -9130,10 +9131,10 @@
   "pit_watch": 1798217654.1342945,
   "pledge": 1798217728.2968042,
   "sebi_rhp": 1798217750.962317,
-  "shp_index": 1798217749.428471,
+  "shp_index": 1798220488.8885791,
   "shp_watch": 1798217728.5779603
  },
- "pit_pos": 275,
+ "pit_pos": 300,
  "pit_read": [
   "360ONE",
   "AADHARHFC",
@@ -15766,6 +15767,7 @@
   "https://nsearchives.nseindia.in/corporate/AJMERA_24122026120528_Intimation-sd.pdf": 1798105626.4279802,
   "https://nsearchives.nseindia.in/corporate/AKASH_19122026134802_Akash.pdf": 1797765109.8491647,
   "https://nsearchives.nseindia.in/corporate/AKG_25122026141742_Outcomes_of_Postal_Ballot_Scrutinizer_Report.pdf": 1798192169.2362423,
+  "https://nsearchives.nseindia.in/corporate/AKG_25122026224741_Revised_Intimation_to_NSE_Resignation_letter.pdf": 1798220438.5027587,
   "https://nsearchives.nseindia.in/corporate/AKMEFINTRADE_19122026122104_Intimation.pdf": 1797765109.8491669,
   "https://nsearchives.nseindia.in/corporate/AKMEFINTRADE_19122026163632_Outcome.pdf": 1797765109.849159,
   "https://nsearchives.nseindia.in/corporate/AKSHARCHEM_25122026124149_ClosureofTradingWindow.pdf": 1798192168.8836272,
@@ -16378,6 +16380,7 @@
   "https://nsearchives.nseindia.in/corporate/DVL_23122026112928_Closure_of_Trading_Window_010127.pdf": 1798018190.6127508,
   "https://nsearchives.nseindia.in/corporate/DWARKESH_24122026114658_Intimation_of_Closure_of_Trading_Window_31122026.pdf": 1798105625.6179225,
   "https://nsearchives.nseindia.in/corporate/DYNAMATICH_22122026173543_NewspaperAdvSpecialwindow22122026.pdf": 1797959826.32093,
+  "https://nsearchives.nseindia.in/corporate/Datapatterns_25122026230540_SEIntimationAMCA.pdf": 1798220438.5033882,
   "https://nsearchives.nseindia.in/corporate/Deepak_24122026121939_Employeeslist23122026.pdf": 1798105626.4304922,
   "https://nsearchives.nseindia.in/corporate/Dimple_24122026164937_Regulation30.pdf": 1798131181.1682823,
   "https://nsearchives.nseindia.in/corporate/DineshSharma_22122026130111_SIGNEDUFLEXNSEBSETW22DEC2026.pdf": 1797932870.3501556,
@@ -19582,6 +19585,7 @@
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/40df2412-6375-4723-b9ae-f71a9210f3c3.pdf": 1798044559.1175199,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/40f16a3e-a281-4c18-bd68-726045e1dfe4.pdf": 1798131190.4553392,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/40f295a7-47e8-4c12-b0b9-6c0e7bb16dc6.pdf": 1797847237.8409543,
+  "https://www.bseindia.com/xml-data/corpfiling/AttachLive/40fd8850-8c27-440e-a071-045f95bb34f5.pdf": 1798220438.5056608,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/40fd921b-f053-4034-9c7b-775a0dffb21d.pdf": 1798105635.1380017,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/410ad67b-ff36-4f48-955e-0abaa258dfd5.pdf": 1798217654.1321654,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/411c60e8-5568-4da7-ad02-78efdaf17d7a.pdf": 1798192170.5299811,
@@ -22193,6 +22197,7 @@
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/d8bf6cbc-ab5a-4cb7-a3cf-fbc7931952e0.pdf": 1797959831.7961571,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/d8bf832a-23da-4eb2-ac84-afe0375a7530.pdf": 1798131190.5467765,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/d8d07f76-6899-433f-b7dc-9cdd5881ee23.pdf": 1797959831.7427783,
+  "https://www.bseindia.com/xml-data/corpfiling/AttachLive/d8d11848-ada2-48db-b6f0-979af85ec034.pdf": 1798220438.5035818,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/d8d2da42-4490-4f21-90c2-7161a4845eea.pdf": 1798105635.1429045,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/d8f0760f-e1fc-4998-a42b-af918edd5702.pdf": 1798217653.5831118,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/d90632db-93de-4baf-a01a-613b56182874.pdf": 1797847237.8334887,
