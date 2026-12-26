@@ -7779,12 +7779,8 @@
   "98801|1019871|Vivek Bhatia|2000": 1797932937.5225527,
   "98802|1019871|Vivek Bhatia|2000": 1797932937.5225625
  },
- "last_check": "2026-12-26 04:16 IST",
+ "last_check": "2026-12-26 08:26 IST",
  "latest": {
-  "BBL": [
-   "2026-12-23 12:52:57",
-   "the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015"
-  ],
   "HDFCBANK": [
    "2026-12-24 12:43:55",
    "Allotment of 242242 Shares."
@@ -7800,14 +7796,6 @@
   "INOXINDIA": [
    "2026-12-24 16:12:15",
    "disclosure under SEBI Takeover Regulations"
-  ],
-  "LT": [
-   "2026-12-23 15:50:28",
-   "the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015"
-  ],
-  "TCS": [
-   "2026-12-23 16:49:52",
-   "Record Date | Tata Consultancy Services Limited has informed the Exchange that Record date for the purpose of third interim Dividend is 16-Jan-2027."
   ]
  },
  "log": [
@@ -9128,13 +9116,13 @@
  ],
  "marks": {
   "fda": 1798238788.1477947,
-  "pit_watch": 1798236824.6886666,
-  "pledge": 1798236897.2713864,
-  "sebi_rhp": 1798236899.3712356,
-  "shp_index": 1798238786.7733808,
-  "shp_watch": 1798217728.5779603
+  "pit_watch": 1798253681.5126433,
+  "pledge": 1798253756.5397902,
+  "sebi_rhp": 1798253781.4332118,
+  "shp_index": 1798253779.094437,
+  "shp_watch": 1798253757.0881467
  },
- "pit_pos": 350,
+ "pit_pos": 375,
  "pit_read": [
   "360ONE",
   "AADHARHFC",
