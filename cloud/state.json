@@ -7795,25 +7795,8 @@
   "98801|1019871|Vivek Bhatia|2000": 1797932937.5225527,
   "98802|1019871|Vivek Bhatia|2000": 1797932937.5225625
  },
- "last_check": "2026-12-27 03:15 IST",
- "latest": {
-  "HDFCBANK": [
-   "2026-12-24 12:43:55",
-   "Allotment of 242242 Shares."
-  ],
-  "ICICIBANK": [
-   "2026-12-24 11:58:25",
-   "Allotment of 193568 Shares."
-  ],
-  "INFY": [
-   "2026-12-24 20:59:19",
-   "stepdown majority owned subsidiary Stater Belgium N.V./S.A. has entered into a joint venture agreement with HypoPass CV."
-  ],
-  "INOXINDIA": [
-   "2026-12-24 16:12:15",
-   "disclosure under SEBI Takeover Regulations"
-  ]
- },
+ "last_check": "2026-12-27 06:58 IST",
+ "latest": {},
  "log": [
   {
    "at": "2026-12-21 10:50",
@@ -9183,13 +9166,13 @@
  ],
  "marks": {
   "fda": 1798321516.9869304,
-  "pit_watch": 1798321419.1377268,
-  "pledge": 1798321493.134484,
-  "sebi_rhp": 1798321517.5516613,
-  "shp_index": 1798321515.6725998,
+  "pit_watch": 1798334854.7148757,
+  "pledge": 1798334927.2711737,
+  "sebi_rhp": 1798334930.5552676,
+  "shp_index": 1798334927.6433547,
   "shp_watch": 1798321493.5217574
  },
- "pit_pos": 475,
+ "pit_pos": 500,
  "pit_read": [
   "360ONE",
   "AADHARHFC",
