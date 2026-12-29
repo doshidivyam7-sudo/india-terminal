@@ -7822,7 +7822,7 @@
   "98801|1019871|Vivek Bhatia|2000": 1797932937.5225527,
   "98802|1019871|Vivek Bhatia|2000": 1797932937.5225625
  },
- "last_check": "2026-12-29 02:59 IST",
+ "last_check": "2026-12-29 07:18 IST",
  "latest": {
   "HDFCBANK": [
    "2026-12-28 11:32:07",
@@ -9440,13 +9440,13 @@
  ],
  "marks": {
   "fda": 1798492441.863791,
-  "pit_watch": 1798492344.8028092,
-  "pledge": 1798492417.278824,
-  "sebi_rhp": 1798492442.3950915,
-  "shp_index": 1798492439.7375505,
+  "pit_watch": 1798508806.9204512,
+  "pledge": 1798508877.3386805,
+  "sebi_rhp": 1798508880.3354685,
+  "shp_index": 1798508878.1615071,
   "shp_watch": 1798492418.3729253
  },
- "pit_pos": 200,
+ "pit_pos": 225,
  "pit_read": [
   "360ONE",
   "AADHARHFC",
@@ -21225,6 +21225,7 @@
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/33D144E4_0009_4383_B7C3_A7381B2931BE_143657.pdf": 1798018196.9140346,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/33a488be-d870-4846-9e79-5e22f8404354.pdf": 1797980225.1611621,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/33b26ba2-090c-4a43-80ef-e38f241946b1.pdf": 1798217654.1273391,
+  "https://www.bseindia.com/xml-data/corpfiling/AttachLive/33b2ca90-9e0a-4ade-9284-8f00f69e9150.pdf": 1798508806.9178996,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/33d7c4dc-978b-4429-ac1b-15291702b91b.pdf": 1798131190.45674,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/340d87bd-2cae-4742-8f0d-4625d2d79d92.pdf": 1798454782.3230698,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/342dce49-a0eb-4348-8dad-9e607c9f51bd.pdf": 1798044559.0434625,
