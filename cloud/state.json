@@ -8037,7 +8037,7 @@
   "98801|1019871|Vivek Bhatia|2000": 1797932937.5225527,
   "98802|1019871|Vivek Bhatia|2000": 1797932937.5225625
  },
- "last_check": "2026-12-29 23:41 IST",
+ "last_check": "2026-12-30 00:16 IST",
  "latest": {
   "HDFCBANK": [
    "2026-12-28 11:32:07",
@@ -9845,10 +9845,10 @@
   "pit_watch": 1798567808.6547327,
   "pledge": 1798567880.7323632,
   "sebi_rhp": 1798567905.9476724,
-  "shp_index": 1798567904.3474433,
+  "shp_index": 1798570004.2674415,
   "shp_watch": 1798567882.0064409
  },
- "pit_pos": 300,
+ "pit_pos": 325,
  "pit_read": [
   "360ONE",
   "AADHARHFC",
@@ -18127,6 +18127,7 @@
   "https://nsearchives.nseindia.in/corporate/HINDPETRO1_22122026153840_Closure_of_Trading_Window_Q3.pdf": 1797959814.012102,
   "https://nsearchives.nseindia.in/corporate/HINDUJAVEN_24122026142834_CLOSUREOFTRADINGWINDOW24122026.pdf": 1798105627.712946,
   "https://nsearchives.nseindia.in/corporate/HINDUJAVEN_29122026230051_NDLINTIMATIONCTCOFORDERSIGNEDocr.pdf": 1798567808.2285328,
+  "https://nsearchives.nseindia.in/corporate/HINDUJAVEN_30122026001140_OUTCOMEOFBOARDMEETINGocr.pdf": 1798569955.6707685,
   "https://nsearchives.nseindia.in/corporate/HINDUNILVR_23122026151149_SEIntimationNewspaperOutcomeMergedSigned.pdf": 1798044536.7293491,
   "https://nsearchives.nseindia.in/corporate/HINDUNILVR_24122026163210_SEIntimationofClosedPeriod26122026Signed.pdf": 1798131180.8627737,
   "https://nsearchives.nseindia.in/corporate/HINDZINCNSE_29122026130408_SEIntimationtradingwindowclosure.pdf": 1798536301.2620847,
@@ -22126,6 +22127,7 @@
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/1e894684-c1e3-40b4-ac89-37d388bb896c.pdf": 1798539749.8557315,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/1e9285f6-1d53-446a-9d56-fcaa9d96209a.pdf": 1798454782.3424473,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/1e944619-06c0-4136-85d3-093b423e24fb.pdf": 1798567808.6457746,
+  "https://www.bseindia.com/xml-data/corpfiling/AttachLive/1eb4e2ee-a007-40c4-a440-19f97dc2b86d.pdf": 1798569955.671051,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/1ec0e424-539c-4114-a827-0f7d3b109913.pdf": 1798131190.4567292,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/1ed001dc-2779-462c-95f6-2d14bef98007.pdf": 1798044559.0263355,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/1ee74047-e577-4800-b173-f505883882cf.pdf": 1798536306.5086298,
@@ -25648,6 +25650,7 @@
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/9aa1e67f-855d-43bb-af55-90d68769cbee.pdf": 1798131190.450015,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/9aa61d5c-99a9-47fe-8230-1f94ec0a9427.pdf": 1798044559.0417378,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/9aa85cab-9eb0-4556-bdde-10bebcf3fe81.pdf": 1798018197.0777526,
+  "https://www.bseindia.com/xml-data/corpfiling/AttachLive/9aac5e6b-c5d6-4a19-8e51-bdda4b7965c8.pdf": 1798569955.6709874,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/9ab25e86-8289-4b15-aea6-5de874db66bf.pdf": 1798044559.1242898,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/9ac32adb-f959-45c3-a048-25722919662a.pdf": 1798131190.411437,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/9ada00b7-8980-4b16-96f9-0da2fe948b07.pdf": 1797932870.9839814,
