@@ -8338,14 +8338,6 @@
  },
  "log": [
   {
-   "at": "2026-12-22 23:27",
-   "co": "Nanta Tech Ltd",
-   "day": "2026-12-22",
-   "k": "mou",
-   "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/07c30cf1-6d60-430b-8da1-27fe78b3604e.pdf",
-   "t": 1797962241.6068342
-  },
-  {
    "at": "2026-12-23 14:59",
    "co": "Capacit'e Infraprojects Limited",
    "day": "2026-12-23",
@@ -32528,5 +32520,5 @@
  },
  "volx": {},
  "weekly_sent": "2026-12-26",
- "wrap_sent": "2026-12-29"
+ "wrap_sent": "2026-12-30"
 }
