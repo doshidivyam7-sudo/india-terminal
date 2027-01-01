@@ -8670,7 +8670,7 @@
   "98801|1019871|Vivek Bhatia|2000": 1797932937.5225527,
   "98802|1019871|Vivek Bhatia|2000": 1797932937.5225625
  },
- "last_check": "2027-01-02 00:21 IST",
+ "last_check": "2027-01-02 05:00 IST",
  "latest": {
   "HDFCBANK": [
    "2026-12-31 20:25:56",
@@ -8694,16 +8694,6 @@
   ]
  },
  "log": [
-  {
-   "at": "2026-12-25 03:45",
-   "co": "Fusion CX Limited",
-   "day": "2026-12-25",
-   "k": "mou",
-   "link": "https://nsearchives.nseindia.in/corporate/FUSIONCX_25122026013221_SEIntimationFusionCXLimitedIntimationofLoanAgreementSigned.pdf",
-   "sym": "FUSIONCX",
-   "t": 1798150501.4162319,
-   "value_cr": 36.31
-  },
   {
    "at": "2026-12-25 15:19",
    "co": "Annu Projects Limited",
@@ -10342,13 +10332,13 @@
  ],
  "marks": {
   "fda": 1798828268.5000978,
-  "pit_watch": 1798828169.7493393,
-  "pledge": 1798828243.5783536,
-  "sebi_rhp": 1798828269.014298,
-  "shp_index": 1798828266.4513795,
+  "pit_watch": 1798846155.592139,
+  "pledge": 1798846224.0434062,
+  "sebi_rhp": 1798846228.3389788,
+  "shp_index": 1798846226.5720706,
   "shp_watch": 1798828244.5346353
  },
- "pit_pos": 200,
+ "pit_pos": 225,
  "pit_read": [
   "360ONE",
   "AADHARHFC",
@@ -12521,7 +12511,7 @@
    "2026-09-30"
   ],
   "FELDVR": [
-   0.0,
+   61.44,
    "2023-03-31"
   ],
   "FIEMIND": [
@@ -13489,7 +13479,7 @@
    "2026-09-30"
   ],
   "JISLJALEQS": [
-   40.68,
+   0.0,
    "2026-09-30"
   ],
   "JITFINFRA": [
@@ -20429,7 +20419,6 @@
   "https://nsearchives.nseindia.in/corporate/PRSMJOHNSN_25122026115901_ClosureofTradingWindow.pdf": 1798192168.8816319,
   "https://nsearchives.nseindia.in/corporate/PRUDENT9992_30122026180327_window.pdf": 1798652452.4309022,
   "https://nsearchives.nseindia.in/corporate/PSB_01012027172249_bsense01012027.pdf": 1798828167.3428895,
-  "https://nsearchives.nseindia.in/corporate/PSB_22122026233547_bsense22122026.pdf": 1797980225.1081192,
   "https://nsearchives.nseindia.in/corporate/PSB_30122026151033_bsense30122026.pdf": 1798625639.538396,
   "https://nsearchives.nseindia.in/corporate/PSB_31122026194811_bsense31122026.pdf": 1798739465.1642585,
   "https://nsearchives.nseindia.in/corporate/PSB_31122026194959_bsense31122026mgmt.pdf": 1798739465.1648204,
@@ -22194,6 +22183,7 @@
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/00c27e20-6826-494c-ba93-2eae27782e0d.pdf": 1798625645.6398115,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/00c48bd6-f537-41b9-9618-69ee8ae0613e.pdf": 1798131190.4350882,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/00ea6c44-e983-432a-a190-fa1b4a089489.pdf": 1798192170.84746,
+  "https://www.bseindia.com/xml-data/corpfiling/AttachLive/00eec8c3-f1b6-4254-bcbd-d30c242abbaf.pdf": 1798846155.5884483,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/00f57e88-7ed6-421f-ad05-dba3e54b0446.pdf": 1798799849.9124515,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/0108194d-eeb4-421e-a4c0-09e85dc518dd.pdf": 1798567808.5752568,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/0108f6bf-8289-42ce-8933-003394c936be.pdf": 1798131190.0670073,
@@ -22368,7 +22358,6 @@
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/0565e865-ce1e-45ea-8f70-291ff8ae5c22.pdf": 1798308143.1823976,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/0568ec52-1a33-4268-abc4-f0a7f701b445.pdf": 1798652458.6663625,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/056981ec-8153-40e0-ac94-f96c0c3d8e1c.pdf": 1798018197.0777543,
-  "https://www.bseindia.com/xml-data/corpfiling/AttachLive/056acf90-7ac3-469e-8d19-de113dca75f8.pdf": 1797980225.1604419,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/056c4f05-3767-47fe-9f86-bd706c25a105.pdf": 1798044559.0860813,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/05821552-e537-42ae-9297-58c646d068f9.pdf": 1798018197.1527972,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/0583eea8-c7b6-4f95-98ee-63df40ac40f9.pdf": 1798739467.212497,
@@ -22539,7 +22528,6 @@
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/0a02add3-52c2-4d9f-8154-b70a93833c5c.pdf": 1798454782.3168108,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/0a3b1863-e1ff-4987-9b11-236ad44f138a.pdf": 1798437729.0892932,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/0a3d4e1b-376e-424f-b8e0-5a27b7441cab.pdf": 1798567808.5746512,
-  "https://www.bseindia.com/xml-data/corpfiling/AttachLive/0a4174e5-4772-4ee8-a641-5bab38cf5219.pdf": 1797980225.1611142,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/0a445c3a-f2bf-4416-bc68-f8fab4827df0.pdf": 1798567808.5633285,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/0a45f0e5-9abf-475a-a0fc-9d408885c414.pdf": 1798739467.2037153,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/0a46b679-b579-4563-a23d-308b2c755cd9.pdf": 1798739467.1074343,
@@ -23993,7 +23981,6 @@
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/339becb0-ea62-41aa-8b05-c3b75fb1aca7.pdf": 1798454782.2429152,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/33A25E42_AB68_40B2_89FA_976C0E287813_144433.pdf": 1798536306.052407,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/33D144E4_0009_4383_B7C3_A7381B2931BE_143657.pdf": 1798018196.9140346,
-  "https://www.bseindia.com/xml-data/corpfiling/AttachLive/33a488be-d870-4846-9e79-5e22f8404354.pdf": 1797980225.1611621,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/33a6fc71-6232-4079-9adb-6fb17d9b1049.pdf": 1798652458.842313,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/33ac59e3-88dd-4b1f-8b6b-6db684445c1f.pdf": 1798625646.1922557,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/33b26ba2-090c-4a43-80ef-e38f241946b1.pdf": 1798217654.1273391,
@@ -24789,6 +24776,7 @@
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/4b1d397a-e725-449c-9027-24c642bc156c.pdf": 1798289623.2341514,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/4b3deaf0-01bc-4a8e-813d-63ee21f6abd6.pdf": 1798105635.2787156,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/4b41fa5a-bafb-4f25-944c-babb29f03e36.pdf": 1798454782.3377588,
+  "https://www.bseindia.com/xml-data/corpfiling/AttachLive/4b5126ed-9b6d-4229-aa72-9fdfc45c5db3.pdf": 1798846155.588793,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/4b5ad94a-cf56-4dba-8e0f-3a50e0c9f5d4.pdf": 1798018196.937154,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/4b5d427c-2708-41b2-b036-22f3b300a3cd.pdf": 1798652458.6733932,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/4b6f9d12-4b70-4b0f-8bdd-369231370b34.pdf": 1798739466.5250041,
@@ -25887,7 +25875,6 @@
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6af86ca4-dc57-41b4-9ff0-283afd46f692.pdf": 1798828169.7140899,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6b12c66d-b375-4958-b479-aff4289f9ab1.pdf": 1798652458.717334,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6b1f9a54-f62e-410f-92ba-fa1bc91f14e0.pdf": 1798602164.8029764,
-  "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6b229b6a-7c8b-4ddb-9a08-3ab1f8657dc5.pdf": 1797980225.1343825,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6b3a02d8-84a9-4d9a-a99a-b08760abaa4a.pdf": 1798689084.6708984,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6b3c5d72-df32-4ed9-8b43-00c430b0f26e.pdf": 1798289623.2406366,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6b3e0a46-89f1-449e-98c6-b94bf65aec1f.pdf": 1798044559.0350711,
@@ -28267,6 +28254,7 @@
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/a85e9e40-89f8-48c2-adfb-0fc01779d908.pdf": 1798739466.5675483,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/a85f79d9-b393-4039-9817-220bda4d9174.pdf": 1798131190.4607384,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/a8708bf4-818c-4d44-90e1-c96bf716f3dc.pdf": 1798131190.4252403,
+  "https://www.bseindia.com/xml-data/corpfiling/AttachLive/a8710714-3ca9-4583-9257-1eb2dc7b547e.pdf": 1798846155.588655,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/a87eb183-ac30-41da-9922-e9b5b462cede.pdf": 1798652458.7288852,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/a8802f51-7cc3-4d22-9d47-03597fb84bd7.pdf": 1798711589.792781,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/a881a2d2-bf07-46b8-b074-759ea8d1bf06.pdf": 1798536306.0534837,
@@ -28372,6 +28360,7 @@
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ab57bb02-93e5-4d7f-a52d-3d6043f1d7b1.pdf": 1798217653.8638306,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ab6f1c24-a6a1-4567-b41b-a9b32241d1b7.pdf": 1798673450.0252223,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ab75cc66-9499-46e1-be4a-2a06b1ef8f43.pdf": 1798567808.5431898,
+  "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ab78bc38-842b-4cad-b6d1-9b5d634de6ca.pdf": 1798846155.589766,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ab7baf2c-2659-45a2-b090-13d71525968c.pdf": 1798567808.5624835,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ab7e7200-a41d-45ed-8306-cab5f1c23d0f.pdf": 1798044559.1179214,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ab8268d5-643a-433d-9c45-5777839a2255.pdf": 1798652458.7327375,
@@ -30052,6 +30041,7 @@
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/dda52321-ce52-4451-b5ec-561ed13aca82.pdf": 1798192169.75198,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ddc23100-e9c2-4f57-a8ea-9d5ffe6e0a3e.pdf": 1798828169.716997,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ddd38cca-95cb-47e6-acce-7d9dfb174c68.pdf": 1798134078.2815518,
+  "https://www.bseindia.com/xml-data/corpfiling/AttachLive/dde67f19-79af-4b55-b890-cb6c9ac30ab2.pdf": 1798846155.5887318,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/dde967b6-f368-4f64-8eec-c7fe935acfed.pdf": 1798536306.0573373,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/de016f5a-aba2-494b-a7ea-e725705ff301.pdf": 1798539750.7800322,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/de125f5f-b864-4361-8a1c-e001e5a596b8.pdf": 1798625646.2822034,
@@ -30569,6 +30559,7 @@
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ee84e066-3a5e-4222-acaf-ab827a199a7a.pdf": 1798567808.5836635,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ee8ea1be-d02a-4f82-a83f-d50bdd10772d.pdf": 1798048365.3022344,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ee9278f9-80d7-470b-ac8e-53afe2a99639.pdf": 1798134078.0073159,
+  "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ee9ad57d-b8d0-4a61-98a8-84ba5f89041d.pdf": 1798846155.5894074,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ee9e4b64-a41d-4d1e-99fd-36eed7e43a69.pdf": 1798131190.4492095,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/eeae822d-3b18-49b1-abc5-bb7226083e45.pdf": 1798711589.79406,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/eeaea5f1-b809-4acd-9889-99d2265bd962.pdf": 1798567808.5560393,
@@ -30992,7 +30983,6 @@
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/fb5eea95-115f-4132-bcd7-3ba0223241b1.pdf": 1798131190.1049714,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/fb644686-ac51-4350-beab-1665dfa26a62.pdf": 1798044559.1147687,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/fb660c5b-3f27-4fa7-b483-5e90d036176b.pdf": 1798454782.3238826,
-  "https://www.bseindia.com/xml-data/corpfiling/AttachLive/fb74d2ac-9ecb-4bfc-8911-d02b693ef619.pdf": 1797980225.1603487,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/fb77d85b-c1f7-4d20-92c4-f2b5327d5a9f.pdf": 1798105635.132262,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/fb886b14-f9ae-4ac7-9cb0-95c4549223f4.pdf": 1798492344.8000417,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/fb935a74-5f8e-4452-88f2-8eb59ebebeba.pdf": 1798652458.747852,
