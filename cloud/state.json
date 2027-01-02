@@ -8670,23 +8670,15 @@
   "98801|1019871|Vivek Bhatia|2000": 1797932937.5225527,
   "98802|1019871|Vivek Bhatia|2000": 1797932937.5225625
  },
- "last_check": "2027-01-02 05:00 IST",
+ "last_check": "2027-01-02 09:11 IST",
  "latest": {
   "HDFCBANK": [
    "2026-12-31 20:25:56",
    "Cessation of Mr Kaizad Bharucha as Executive Director of the company w.e.f. December 31, 2026."
   ],
-  "ICICIBANK": [
-   "2026-12-30 16:38:07",
-   "'Disclosure under Regulation 30 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015'."
-  ],
   "LT": [
    "2026-12-31 17:06:59",
    "Completion of Business Transfer Agreement with Vyoma.AI Limited (Vyoma), Wholly owned Subsidiary of the Company and Share Purchase Agreement towards sale of entire stake held in L&T Network Services Private Limited (LTNSPL) to Vyoma"
-  ],
-  "TCS": [
-   "2026-12-30 18:46:11",
-   "Schedule of meet"
   ],
   "URBANCO": [
    "2026-12-31 12:15:40",
@@ -10331,14 +10323,14 @@
   }
  ],
  "marks": {
-  "fda": 1798828268.5000978,
-  "pit_watch": 1798846155.592139,
-  "pledge": 1798846224.0434062,
-  "sebi_rhp": 1798846228.3389788,
-  "shp_index": 1798846226.5720706,
-  "shp_watch": 1798828244.5346353
+  "fda": 1798861309.085346,
+  "pit_watch": 1798861215.6602478,
+  "pledge": 1798861285.189643,
+  "sebi_rhp": 1798861309.566603,
+  "shp_index": 1798861307.114038,
+  "shp_watch": 1798861285.5233696
  },
- "pit_pos": 225,
+ "pit_pos": 250,
  "pit_read": [
   "360ONE",
   "AADHARHFC",
@@ -12511,7 +12503,7 @@
    "2026-09-30"
   ],
   "FELDVR": [
-   61.44,
+   0.0,
    "2023-03-31"
   ],
   "FIEMIND": [
@@ -13479,7 +13471,7 @@
    "2026-09-30"
   ],
   "JISLJALEQS": [
-   0.0,
+   40.68,
    "2026-09-30"
   ],
   "JITFINFRA": [
@@ -17074,7 +17066,6 @@
   "https://nsearchives.nseindia.in/corporate/AHLWEST_30122026151826_AHWL_intimation_of_trading_window_closure31122026.pdf": 1798625639.5388308,
   "https://nsearchives.nseindia.in/corporate/AHL_28122026165035_AFSL_Intimation_of_Trading_Window.pdf": 1798492333.7799172,
   "https://nsearchives.nseindia.in/corporate/AHMED_01012027190736_HFCL_STX_RTA_CoN_01012027.pdf": 1798828168.7187076,
-  "https://nsearchives.nseindia.in/corporate/AHMED_23122026082647_HFCL_STX_Reg29_2_22122026.pdf": 1797995808.804747,
   "https://nsearchives.nseindia.in/corporate/AHMED_23122026185044_HFCL_STX_Reg29_2_23122026.pdf": 1798044555.1406782,
   "https://nsearchives.nseindia.in/corporate/AHMED_28122026214809_HFCL_STX_Reg29_2_28122026.pdf": 1798492344.4126093,
   "https://nsearchives.nseindia.in/corporate/AHMED_29122026200019_HFCL_STX_Reg29_2_29122026.pdf": 1798567805.8954773,
@@ -17646,6 +17637,7 @@
   "https://nsearchives.nseindia.in/corporate/BLS_28122026151250_Intimation_of_trading_window_closure_28122026_signed.pdf": 1798454781.2109876,
   "https://nsearchives.nseindia.in/corporate/BLUEBLENDS_25122026161953_Trading_Window_December_2026.pdf": 1798217649.7555554,
   "https://nsearchives.nseindia.in/corporate/BLUECHIP_29122026172238_BLUECHIP_LETTER_OF_CLOSURE_OF_TRADING_WINDOW_ss.pdf": 1798567797.8145487,
+  "https://nsearchives.nseindia.in/corporate/BLUECLOUD_02012027090940_Final_voting.pdf": 1798861215.6579814,
   "https://nsearchives.nseindia.in/corporate/BLUECLOUD_28122026132337_Intimation_-_Trading_Window.pdf": 1798454778.7194724,
   "https://nsearchives.nseindia.in/corporate/BLUECLOUD_28122026212708_Final_Intimation_to_Stock_Exchange.pdf": 1798492344.4120207,
   "https://nsearchives.nseindia.in/corporate/BLUECLOUD_28122026215851_Final_Intimation_to_Stock_Exchange_signed.pdf": 1798492344.4133344,
@@ -25570,7 +25562,6 @@
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/63178a11-4f64-4728-9ff7-0fba702dd69a.pdf": 1798739466.4194484,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6317d2f2-2d3c-4811-97ad-b5b881cebf12.pdf": 1798437729.0946858,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/63266f49-9a88-4d2c-a565-ba039200842b.pdf": 1798799849.914244,
-  "https://www.bseindia.com/xml-data/corpfiling/AttachLive/632a125f-2908-475a-8c4d-75d7aada7762.pdf": 1797995808.805013,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/632c6da2-93d6-4f58-8f48-7a6c4bdc2c41.pdf": 1798828169.711932,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/632f90f4-549e-455a-9df1-0d835c222d4a.pdf": 1798044559.1173782,
   "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6337a7c2-56d0-4b98-a9ef-943a61ea8238.pdf": 1798454782.251689,
